@@ -190,7 +190,7 @@ export default async function Home() {
 
           {/* Floating Stats Bar */}
           <FadeUp delay={0.9}>
-            <div className="mt-20 -mb-32 relative z-20 w-full max-w-6xl mx-auto hidden md:block">
+            <div className="mt-20 -mb-16 relative z-20 w-full max-w-6xl mx-auto hidden md:block">
               <div className="bg-white rounded-[18px] p-2 shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-gray-100">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 divide-y md:divide-y-0 md:divide-x divide-gray-100">
                   {highlights.map((h: any, idx: number) => (
@@ -204,11 +204,11 @@ export default async function Home() {
       </section>
 
       {/* ─── 1.5 CORE VALUES ─── */}
-      <section className="relative w-full py-40 md:pt-48 bg-white border-b border-apple-hairline">
+      <section className="relative w-full py-16 md:pt-20 bg-white border-b border-apple-hairline">
         <div className="container mx-auto px-6 lg:px-12">
           
           {/* Mobile Only Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-24 md:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12 md:hidden">
             {highlights.map((h: any, idx: number) => (
               <CounterItem key={idx} value={h.value} suffix={h.suffix} title={h.title} desc={h.description} duration={2 + (idx * 0.2)} />
             ))}
@@ -248,7 +248,7 @@ export default async function Home() {
       </section>
 
       {/* ─── 2. TRUST & PARTNERS SECTION ─── */}
-      <section className="relative w-full py-48 bg-apple-canvas-parchment overflow-hidden">
+      <section className="relative w-full py-20 bg-apple-canvas-parchment overflow-hidden">
         <div className="w-full text-center overflow-hidden">
           <FadeUp>
             <h2 className="text-apple-display-lg text-apple-ink font-bold mb-6">{partnersTitle}</h2>
@@ -283,7 +283,7 @@ export default async function Home() {
       </section>
 
       {/* ─── 3. PREMIUM SERVICES ─── */}
-      <section className="relative w-full py-48 bg-white">
+      <section className="relative w-full py-20 bg-white">
         <div className="container mx-auto px-6 lg:px-12">
           <FadeUp className="text-center mb-20">
             <h2 className="text-apple-display-lg text-apple-ink font-bold mb-6">{servicesTitle}</h2>
@@ -321,7 +321,7 @@ export default async function Home() {
       </section>
 
       {/* ─── 3.5 PR VIDEO & NEWS SECTION ─── */}
-      <section className="relative w-full py-48 bg-white border-t border-apple-hairline">
+      <section className="relative w-full py-20 bg-white border-t border-apple-hairline">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
             
@@ -367,14 +367,14 @@ export default async function Home() {
       <RealWorldShowcase />
 
       {/* ─── 4. PROMOTIONAL FEATURES ─── */}
-      <section className="py-40 bg-apple-surface-pearl">
+      <section className="py-16 bg-apple-surface-pearl">
         <div className="container mx-auto px-6">
           <PromotionalFeatures />
         </div>
       </section>
 
       {/* ─── 5. PROCESS SECTION ─── */}
-      <section className="relative w-full py-48 bg-white">
+      <section className="relative w-full py-20 bg-white">
         <div className="container mx-auto px-6 lg:px-12 text-center">
           <FadeUp>
             <h2 className="text-apple-display-lg text-apple-ink font-bold mb-6">{processTitle}</h2>
@@ -404,7 +404,7 @@ export default async function Home() {
       </section>
 
       {/* ─── 6. KPI DASHBOARD SECTION ─── */}
-      <section className="relative w-full py-48 bg-apple-canvas-parchment">
+      <section className="relative w-full py-20 bg-apple-canvas-parchment">
         <div className="container mx-auto px-6 lg:px-12 text-center">
           <FadeUp>
             <h2 className="text-apple-display-lg text-apple-ink font-bold mb-6">숫자와 인증으로 증명하는 운영 역량</h2>
@@ -413,7 +413,7 @@ export default async function Home() {
             </p>
           </FadeUp>
           
-          <div className="mb-24">
+          <div className="mb-12">
             <KPIDashboard />
           </div>
 
@@ -468,7 +468,7 @@ export default async function Home() {
       </section>
 
       {/* ─── 7. VISION QUOTE & CONVERSION CTA ─── */}
-      <section className="relative w-full py-48 bg-[#1A365D] flex flex-col items-center">
+      <section className="relative w-full py-20 bg-[#1A365D] flex flex-col items-center">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-apple-display-lg text-white font-bold mb-6">{ctaTitle}</h2>
           <p className="text-apple-lead text-[#a0aec0] mb-12 max-w-2xl mx-auto whitespace-pre-line">
