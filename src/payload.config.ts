@@ -18,7 +18,7 @@ try {
   const url = new URL(rawPostgresUrl);
   url.searchParams.set('sslmode', 'no-verify');
   safeConnectionString = url.toString();
-} catch (e) {
+} catch {
   console.error('Failed to parse POSTGRES_URL, using fallback');
   const fallback = 'postgres://postgres.drkkvjajcriifgwxfhsf:Wx3kftWPB2yj9tmB@aws-0-ap-northeast-2.pooler.supabase.com:6543/postgres?supa=base-pooler.x';
   const url = new URL(fallback);
@@ -32,7 +32,9 @@ export default buildConfig({
   admin: {
     user: 'users',
     livePreview: {
-      url: ({ data, req, collection, global }) => {
+      url: ({ data, collectionConfig, globalConfig }) => {
+        const global = globalConfig?.slug;
+        const collection = collectionConfig?.slug;
         const serverURL = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.NEXT_PUBLIC_SERVER_URL || 'https://kdoore-web-2.vercel.app';
         if (global === 'homepage') return `${serverURL}/`;
         if (global === 'about') return `${serverURL}/about`;

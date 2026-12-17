@@ -4,48 +4,49 @@
   /* ─── Brand Colors ──────────────────────────────────────────── */
   --color-brand: #0A2540;          /* Deep Navy (Corporate) */
   --color-brand-light: #1A365D;    /* Lighter Navy */
-  --color-brand-vivid: #2B6CB0;    /* Muted Blue / Cyan tint */
+  --color-brand-vivid: #0055CC;    /* Action Blue */
   --color-brand-sky: #EBF8FF;      /* Very light blue for backgrounds */
-  --color-accent: #4A5568;         /* Cool Gray instead of Gold */
+  --color-accent: #0F6A37;         /* CI Accent Green */
+  --color-accent-warm: #F48C26;    /* CI Warm Orange */
   --color-accent-light: #F7FAFC;
 
   /* ─── Emphasized Value Colors ───────────────────────────────── */
   --color-emerald-100: #d1fae5;
   --color-emerald-500: #10b981;
   --color-emerald-600: #059669;
-  
+
   --color-amber-100: #fef3c7;
   --color-amber-500: #f59e0b;
   --color-amber-600: #d97706;
-  
+
   --color-purple-100: #f3e8ff;
   --color-purple-600: #9333ea;
-  
+
   --color-rose-100: #ffe4e6;
   --color-rose-500: #f43f5e;
   --color-rose-600: #e11d48;
-  
+
   --color-blue-100: #dbeafe;
   --color-blue-500: #3b82f6;
   --color-blue-600: #2563eb;
 
   /* ─── Text Colors ───────────────────────────────────────────── */
-  --color-ink: #1A202C;            /* Near black for high contrast */
+  --color-ink: #1A202C;
   --color-ink-muted: #4A5568;
   --color-ink-light: #718096;
   --color-ink-on-dark: #FFFFFF;
 
   /* ─── Surface Colors ────────────────────────────────────────── */
   --color-canvas: #FFFFFF;
-  --color-canvas-soft: #F8F9FA;    /* Very light cool gray */
+  --color-canvas-soft: #F8F9FA;
   --color-canvas-blue: #F0F4F8;
   --color-surface-navy: #1A365D;
   --color-surface-navy-deep: #0A2540;
 
-  /* ─── Legacy compat (Apple style variables overrides) ────────── */
-  --color-primary: #0A2540;
+  /* ─── Apple Design Token Compat ─────────────────────────────── */
+  --color-primary: #0055CC;
   --color-on-primary: #FFFFFF;
-  --color-primary-focus: #1A365D;
+  --color-primary-focus: #003D99;
   --color-background: #F8F9FA;
   --color-on-background: #1A202C;
   --color-surface: #FFFFFF;
@@ -53,70 +54,229 @@
   --color-surface-pearl: #F0F4F8;
   --color-divider-soft: #E2E8F0;
   --color-hairline: #CBD5E0;
-  
-  --color-apple-primary: #0A2540;
-  --color-apple-primary-focus: #1A365D;
+
+  --color-apple-primary: #0055CC;
+  --color-apple-primary-focus: #003D99;
   --color-apple-primary-on-dark: #63B3ED;
-  --color-apple-ink: #1A202C;
+  --color-apple-ink: #1D1D1F;
+  --color-apple-body: #1D1D1F;
   --color-apple-body-on-dark: #FFFFFF;
-  --color-apple-body-muted: #A0AEC0;
+  --color-apple-body-muted: #CBD5E1;
   --color-apple-ink-muted-80: #4A5568;
   --color-apple-ink-muted-48: #718096;
   --color-apple-divider-soft: #E2E8F0;
   --color-apple-hairline: #CBD5E0;
   --color-apple-canvas: #FFFFFF;
-  --color-apple-canvas-parchment: #F8F9FA;
-  --color-apple-surface-pearl: #F0F4F8;
+  --color-apple-canvas-parchment: #F5F5F7;
+  --color-apple-surface-pearl: #FAFAFC;
   --color-apple-surface-tile-1: #0A2540;
   --color-apple-surface-tile-2: #1A365D;
   --color-apple-surface-tile-3: #2A4365;
   --color-apple-surface-black: #0A192F;
+  --color-apple-surface-chip-translucent: #D2D2D7;
+
+  /* ─── Typography Scale (apple-*) ────────────────────────────── */
+  --text-apple-hero-display: clamp(2.125rem, 4.5vw, 3.5rem);
+  --text-apple-hero-display--line-height: 1.1;
+  --text-apple-hero-display--letter-spacing: -0.025em;
+  --text-apple-hero-display--font-weight: 700;
+
+  --text-apple-display-lg: clamp(1.75rem, 3.5vw, 2.5rem);
+  --text-apple-display-lg--line-height: 1.15;
+  --text-apple-display-lg--letter-spacing: -0.02em;
+  --text-apple-display-lg--font-weight: 700;
+
+  --text-apple-display-md: clamp(1.5rem, 2.6vw, 2.125rem);
+  --text-apple-display-md--line-height: 1.3;
+  --text-apple-display-md--letter-spacing: -0.015em;
+  --text-apple-display-md--font-weight: 600;
+
+  --text-apple-lead: clamp(1.125rem, 2vw, 1.5rem);
+  --text-apple-lead--line-height: 1.45;
+  --text-apple-lead--letter-spacing: -0.01em;
+  --text-apple-lead--font-weight: 400;
+
+  --text-apple-lead-airy: clamp(1.0625rem, 1.8vw, 1.375rem);
+  --text-apple-lead-airy--line-height: 1.55;
+  --text-apple-lead-airy--letter-spacing: 0em;
+  --text-apple-lead-airy--font-weight: 400;
+
+  --text-apple-tagline: clamp(1.125rem, 1.8vw, 1.3125rem);
+  --text-apple-tagline--line-height: 1.3;
+  --text-apple-tagline--letter-spacing: -0.01em;
+  --text-apple-tagline--font-weight: 600;
+
+  --text-apple-body-strong: 1.0625rem;
+  --text-apple-body-strong--line-height: 1.4;
+  --text-apple-body-strong--letter-spacing: -0.015em;
+  --text-apple-body-strong--font-weight: 600;
+
+  --text-apple-body: 1.0625rem;
+  --text-apple-body--line-height: 1.6;
+  --text-apple-body--letter-spacing: -0.015em;
+  --text-apple-body--font-weight: 400;
+
+  --text-apple-caption: 0.875rem;
+  --text-apple-caption--line-height: 1.5;
+  --text-apple-caption--letter-spacing: -0.01em;
+  --text-apple-caption--font-weight: 400;
+
+  --text-apple-caption-strong: 0.875rem;
+  --text-apple-caption-strong--line-height: 1.4;
+  --text-apple-caption-strong--letter-spacing: -0.01em;
+  --text-apple-caption-strong--font-weight: 600;
+
+  --text-apple-fine-print: 0.75rem;
+  --text-apple-fine-print--line-height: 1.4;
+  --text-apple-fine-print--letter-spacing: -0.01em;
+  --text-apple-fine-print--font-weight: 400;
+
+  --text-apple-nav-link: 0.8125rem;
+  --text-apple-nav-link--line-height: 1.2;
+  --text-apple-nav-link--letter-spacing: -0.01em;
+  --text-apple-nav-link--font-weight: 500;
+
+  /* ─── Radii (apple-*) ───────────────────────────────────────── */
+  --radius-apple-none: 0px;
+  --radius-apple-xs: 5px;
+  --radius-apple-sm: 8px;
+  --radius-apple-md: 11px;
+  --radius-apple-lg: 18px;
+  --radius-apple-pill: 9999px;
+  --radius-apple-full: 9999px;
 
   /* ─── Spacing ───────────────────────────────────────────────── */
   --spacing-margin-desktop: 80px;
   --spacing-container-max: 1440px;
   --spacing-section-gap: 120px;
   --spacing-gutter: 24px;
-  --spacing-apple-section: 120px;
+  --spacing-apple-section: 80px;
 
   /* ─── Animations ────────────────────────────────────────────── */
-  --animate-marquee: marquee 20s linear infinite;
-  
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 30s linear infinite;
+
   @keyframes marquee {
     0% { transform: translateX(0%); }
     100% { transform: translateX(-50%); }
   }
+
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+}
+
+/* ─── Compatibility Root CSS Variables (for CSS Modules) ──────── */
+:root {
+  --canvas: #FFFFFF;
+  --canvas-parchment: #F5F5F7;
+  --primary: #0055CC;
+  --primary-focus: #003D99;
+  --on-primary: #FFFFFF;
+  --ink: #1D1D1F;
+  --ink-muted-80: #4A5568;
+  --ink-muted-48: #718096;
+  --hairline: #CBD5E0;
+  --surface-pearl: #FAFAFC;
+  --surface-chip-translucent: #D2D2D7;
+  --surface-tile-2: #1A365D;
 }
 
 /* ─── Base ──────────────────────────────────────────────────────── */
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
 
 body {
-  font-family: "Pretendard", "SF Pro Text", system-ui, -apple-system, "Noto Sans KR", sans-serif;
+  font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: #f7f9fc;
-  color: #0d1117;
-  overflow-x: hidden;
+  color: #1d1d1f;
+  overflow-x: clip;
   line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
-/* ─── Pretendard via CDN ────────────────────────────────────────── */
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+h1, h2, h3 {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+img, video {
+  max-inline-size: 100%;
+}
+
+/* ─── Legacy & CSS-Module Compat Utilities ──────────────────────── */
+.bg-canvas { background-color: var(--canvas); }
+.bg-canvas-parchment { background-color: var(--canvas-parchment); }
+.bg-surface-tile-2 { background-color: var(--surface-tile-2); }
+.text-ink { color: var(--ink); }
+.text-on-dark { color: #FFFFFF; }
+.text-body-muted { color: #CBD5E1; }
+.text-ink-muted-80 { color: var(--ink-muted-80); }
+
+.text-display-md {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+
+.text-body-strong {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.text-tagline {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (min-width: 640px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.apple-shadow {
+  box-shadow: rgba(10, 37, 64, 0.08) 0px 8px 30px;
+}
 
 /* ─── Typography ────────────────────────────────────────────────── */
 .text-hero {
-  font-size: clamp(36px, 6vw, 72px);
+  font-size: clamp(32px, 5.5vw, 68px);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   word-break: keep-all;
 }
 
 .text-display {
-  font-size: clamp(26px, 4vw, 48px);
+  font-size: clamp(26px, 3.8vw, 46px);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   word-break: keep-all;
 }
@@ -126,13 +286,6 @@ body {
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  word-break: keep-all;
-}
-
-.text-tagline {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.4;
   word-break: keep-all;
 }
 
@@ -175,7 +328,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
+  padding: 12px 24px;
   background: linear-gradient(135deg, #003087 0%, #0055cc 100%);
   color: #ffffff;
   font-size: 15px;
@@ -183,13 +336,14 @@ body {
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(0, 48, 135, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 48, 135, 0.28);
+  white-space: nowrap;
 }
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 48, 135, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 48, 135, 0.36);
 }
 
 .btn-secondary {
@@ -197,7 +351,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 28px;
+  padding: 12px 24px;
   background: transparent;
   color: #003087;
   font-size: 15px;
@@ -207,6 +361,7 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
+  white-space: nowrap;
 }
 .btn-secondary:hover {
   background: #003087;
@@ -218,33 +373,36 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 28px;
-  background: rgba(255,255,255,0.12);
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
   border-radius: 10px;
-  border: 1.5px solid rgba(255,255,255,0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
   cursor: pointer;
   transition: background 0.2s ease;
   backdrop-filter: blur(8px);
   text-decoration: none;
+  white-space: nowrap;
 }
-.btn-ghost-dark:hover { background: rgba(255,255,255,0.22); }
+.btn-ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
 
 /* ─── Nav ────────────────────────────────────────────────────────── */
 .nav-frosted {
-  background: rgba(10, 25, 47, 0.6);
+  background: rgba(10, 25, 47, 0.72);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .nav-frosted-light {
-  background: rgba(255,255,255,0.72);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: saturate(180%) blur(24px);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 /* ─── Section Chips (Badge) ─────────────────────────────────────── */
@@ -264,7 +422,7 @@ body {
 .section-badge-dark {
   display: inline-block;
   padding: 5px 14px;
-  background: rgba(255,255,255,0.12);
+  background: rgba(255, 255, 255, 0.12);
   color: #a0c4ff;
   font-size: 12px;
   font-weight: 700;
@@ -272,7 +430,7 @@ body {
   text-transform: uppercase;
   border-radius: 100px;
   margin-bottom: 16px;
-  border: 1px solid rgba(255,255,255,0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* ─── Cards ──────────────────────────────────────────────────────── */
@@ -331,9 +489,9 @@ body {
 /* ─── Utility ───────────────────────────────────────────────────── */
 .text-balance { text-wrap: balance; }
 .glass-card {
-  background: rgba(255,255,255,0.85);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(0,0,0,0.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Animations ────────────────────────────────────────────────── */
@@ -348,23 +506,4 @@ body {
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
-}
-
-/* ─── Material Symbols ───────────────────────────────────────────── */
-.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  display: inline-block;
-  line-height: 1;
-  text-transform: none;
-  letter-spacing: normal;
-  word-wrap: normal;
-  white-space: nowrap;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'liga';
 }

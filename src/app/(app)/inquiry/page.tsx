@@ -1,127 +1,186 @@
-"use client";
+'use client';
 
-import { MessageSquare, Send } from "lucide-react";
-import { useState } from "react";
+import Link from 'next/link';
+import { useCallback, useState } from 'react';
+import {
+  ArrowDown,
+  Clock,
+  Mail,
+  MapPin,
+  MessageSquareText,
+  Phone,
+  Printer,
+} from 'lucide-react';
+import KdooreConsultChat from '@/components/KdooreConsultChat';
+import InquiryForm, { type InquiryPrefill } from '@/components/InquiryForm';
 
 export default function InquiryPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    contact: "",
-    email: "",
-    subject: "",
-    message: "",
-    privacy: false,
-  });
-  const [loading, setLoading] = useState(false);
+  const [prefill, setPrefill] = useState<InquiryPrefill | null>(null);
+  const [prefillVersion, setPrefillVersion] = useState(0);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!formData.name || !formData.contact || !formData.subject || !formData.message) {
-      alert("필수 항목을 모두 입력해주세요.");
-      return;
+  const scrollToSection = useCallback((sectionId: string) => {
+    if (typeof window === 'undefined') return;
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    if (!formData.privacy) {
-      alert("개인정보 수집 및 이용에 동의해주세요.");
-      return;
-    }
+  }, []);
 
-    setLoading(true);
-    try {
-      const res = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      if (res.ok) {
-        alert("문의가 성공적으로 접수되었습니다. 신속하게 답변해 드리겠습니다.");
-        setFormData({
-          name: "",
-          contact: "",
-          email: "",
-          subject: "",
-          message: "",
-          privacy: false,
-        });
-      } else {
-        alert("문의 접수 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+  const handleHandoffToInquiry = useCallback(
+    (suggested: InquiryPrefill) => {
+      setPrefill(suggested);
+      setPrefillVersion((prev) => prev + 1);
+      if (typeof window !== 'undefined') {
+        window.history.replaceState(null, '', '#inquiry-form');
       }
-    } catch (error) {
-      console.error(error);
-      alert("문의 접수 중 오류가 발생했습니다.");
-    } finally {
-      setLoading(false);
-    }
-  };
+      scrollToSection('inquiry-form');
+    },
+    [scrollToSection]
+  );
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-24 pb-12">
-      <div className="bg-apple-surface-tile-1 text-white py-24 relative overflow-hidden">
-        <div className="container mx-auto px-6 max-w-5xl relative z-10 text-center">
-          <h1 className="text-apple-display-lg md:text-apple-hero-display font-bold mb-6">고객문의</h1>
-          <p className="text-apple-lead-airy text-apple-body-muted max-w-2xl mx-auto">
-            궁금하신 사항을 남겨주시면 신속하고 친절하게 답변해 드리겠습니다
-          </p>
-        </div>
-      </div>
-
-      <section className="py-20">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <div className="flex items-center gap-3 mb-8">
-            <MessageSquare className="w-8 h-8 text-blue-600" />
-            <h2 className="text-3xl font-bold text-gray-900">문의하기</h2>
+    <div className="min-h-screen bg-[#F7F9FC] pt-16 pb-16 text-[#1A202C]">
+      {/* Hero Header */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0A2540] via-[#102E4F] to-[#1A365D] py-16 text-white sm:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,85,204,0.28),transparent_55%)]"
+        />
+        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-[#63B3ED]">
+            <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>K-DOORE CONSULTATION HUB</span>
           </div>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+            케이두레 맞춤 상담 &amp; 온라인 문의
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+            건물종합관리(FM)·경비보안·환경미화·소독방역·저수조 청소·장애인표준사업장 부담금
+            감면·두레몰 납품까지 채팅 안내로 먼저 확인하고 온라인으로 바로 접수하세요.
+          </p>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">
-            <form className="space-y-6" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">이름 / 회사명 <span className="text-red-500">*</span></label>
-                  <input type="text" id="name" required value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" placeholder="홍길동 / 케이두레" />
-                </div>
-                <div>
-                  <label htmlFor="contact" className="block text-sm font-medium text-gray-700 mb-2">연락처 <span className="text-red-500">*</span></label>
-                  <input type="tel" id="contact" required value={formData.contact} onChange={(e) => setFormData({...formData, contact: e.target.value})} className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" placeholder="010-0000-0000" />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">이메일</label>
-                <input type="email" id="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" placeholder="example@email.com" />
-              </div>
-
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">제목 <span className="text-red-500">*</span></label>
-                <input type="text" id="subject" required value={formData.subject} onChange={(e) => setFormData({...formData, subject: e.target.value})} className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" placeholder="문의 제목을 입력해주세요" />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">문의 내용 <span className="text-red-500">*</span></label>
-                <textarea id="message" rows={6} required value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all resize-none" placeholder="문의하실 내용을 상세히 적어주세요."></textarea>
-              </div>
-
-              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm text-gray-600 mb-6">
-                <div className="flex items-start">
-                  <input type="checkbox" id="privacy" checked={formData.privacy} onChange={(e) => setFormData({...formData, privacy: e.target.checked})} className="mt-1 mr-3 w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500" />
-                  <label htmlFor="privacy" className="leading-relaxed">
-                    개인정보 수집 및 이용에 동의합니다. (수집항목: 이름, 연락처, 이메일 / 목적: 문의 접수 및 결과 회신 / 보유기간: 목적 달성 후 파기)
-                  </label>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <button type="submit" disabled={loading} className="w-full flex items-center justify-center py-4 px-8 border border-transparent rounded-lg shadow-sm text-lg font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors disabled:opacity-50">
-                  <Send className="w-5 h-5 mr-2" />
-                  {loading ? "접수 중..." : "문의 접수하기"}
-                </button>
-              </div>
-            </form>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#consult-chat"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('consult-chat');
+              }}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0055CC] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#003D99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>채팅방에서 먼저 안내받기</span>
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#inquiry-form"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('inquiry-form');
+              }}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>바로 상담 접수 작성</span>
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
-    </main>
+
+      {/* Main Content Stack */}
+      <div className="mx-auto mt-10 max-w-5xl space-y-10 px-4 sm:mt-12 sm:space-y-12 sm:px-6">
+        {/* 1. Consultation Chat Assistant */}
+        <div id="consult-chat" className="scroll-mt-24">
+          <KdooreConsultChat onHandoffToInquiry={handleHandoffToInquiry} />
+        </div>
+
+        {/* 2. Online Inquiry Form (POST /api/inquiries) */}
+        <div id="inquiry-form" className="scroll-mt-24">
+          <InquiryForm prefill={prefill} prefillVersion={prefillVersion} />
+        </div>
+
+        {/* 3. Direct Contact Quick Card */}
+        <section
+          aria-labelledby="direct-contact-heading"
+          className="rounded-2xl border border-[#d0dae8] bg-white p-6 shadow-[0_8px_30px_rgba(10,37,64,0.05)] sm:p-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0055CC]">
+                DIRECT CONTACT
+              </p>
+              <h2
+                id="direct-contact-heading"
+                className="mt-1 text-xl font-bold text-[#0A2540] sm:text-2xl"
+              >
+                직접 연락 · 본사 방문 안내
+              </h2>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-[40px] items-center rounded-full border border-[#CBD5E0] bg-[#F8F9FA] px-4 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:border-[#0055CC] hover:text-[#0055CC]"
+            >
+              오시는 길 상세 지도 보기 →
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8F9FA] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#4A5568]">
+                <Phone className="h-4 w-4 text-[#0055CC]" aria-hidden="true" />
+                <span>대표전화</span>
+              </div>
+              <a
+                href="tel:02-2668-0311"
+                className="mt-2 block text-base font-bold text-[#0055CC] hover:underline"
+              >
+                02-2668-0311
+              </a>
+              <p className="mt-1 flex items-center gap-1 text-xs text-[#4A5568]">
+                <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>팩스 02-3661-0311</span>
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8F9FA] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#4A5568]">
+                <Mail className="h-4 w-4 text-[#0055CC]" aria-hidden="true" />
+                <span>이메일</span>
+              </div>
+              <a
+                href="mailto:kedure@hanmail.net"
+                className="mt-2 block break-all text-base font-bold text-[#0055CC] hover:underline"
+              >
+                kedure@hanmail.net
+              </a>
+              <p className="mt-1 text-xs text-[#4A5568]">견적서 · 제안 요청 접수</p>
+            </div>
+
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8F9FA] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#4A5568]">
+                <Clock className="h-4 w-4 text-[#0055CC]" aria-hidden="true" />
+                <span>운영시간</span>
+              </div>
+              <p className="mt-2 text-sm font-bold text-[#0A2540]">
+                평일 09:00 ~ 18:00
+              </p>
+              <p className="mt-1 text-xs text-[#4A5568]">토·일·공휴일 휴무</p>
+            </div>
+
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8F9FA] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#4A5568]">
+                <MapPin className="h-4 w-4 text-[#0055CC]" aria-hidden="true" />
+                <span>본사 위치</span>
+              </div>
+              <p className="mt-2 text-sm font-bold leading-snug text-[#0A2540]">
+                서울특별시 강서구 강서로 468, 7층 701호
+              </p>
+              <p className="mt-1 text-xs text-[#4A5568]">
+                등촌동 (9호선 등촌역 3번 출구 도보 5분)
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }

@@ -314,7 +314,8 @@ export async function GET() {
     await client.end();
     
     return NextResponse.json({ success: true, message: 'All tables created successfully via raw SQL.' });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.toString(), stack: error.stack }, { status: 500 });
+  } catch (error: unknown) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    return NextResponse.json({ success: false, error: err.message, stack: err.stack }, { status: 500 });
   }
 }

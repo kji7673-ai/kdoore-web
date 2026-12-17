@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { motion } from "framer-motion";
 
 const fallbackTimelineData = [
@@ -56,68 +55,72 @@ const fallbackTimelineData = [
   },
 ];
 
+export interface TimelineEntry {
+  year?: string | null;
+  title?: string | null;
+  events?: Array<{ event?: string | null }> | null;
+}
+
 interface TimelineSectionProps {
-  timelineData?: { year: string; title: string; events: { event: string }[] }[];
+  timelineData?: TimelineEntry[] | null;
 }
 
 export default function TimelineSection({ timelineData: cmsTimeline }: TimelineSectionProps) {
-  // Use CMS data if valid, otherwise fallback
-  const finalData = cmsTimeline && cmsTimeline.length > 0 
-    ? cmsTimeline.map(item => ({
-        year: item.year,
-        title: item.title,
-        events: item.events?.map(e => e.event) || []
-      }))
-    : fallbackTimelineData;
+  const finalData =
+    cmsTimeline && cmsTimeline.length > 0
+      ? cmsTimeline.map((item) => ({
+          year: item.year ?? "",
+          title: item.title ?? "",
+          events: item.events?.map((e) => e.event ?? "").filter(Boolean) || [],
+        }))
+      : fallbackTimelineData;
 
-  // Duplicate data for seamless infinite scroll
   const marqueeData = [...finalData, ...finalData];
 
   return (
-    <section className="relative h-[80vh] min-h-[600px] bg-apple-surface-tile-1 overflow-hidden flex flex-col justify-center">
+    <section className="relative py-20 md:py-28 bg-apple-surface-tile-1 overflow-hidden flex flex-col justify-center gap-12">
       {/* 거대 타이포그래피 배경 (고정) */}
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.03]">
-        <h2 className="text-[25vw] font-bold text-white whitespace-nowrap tracking-tighter">
+        <span aria-hidden="true" className="text-[25vw] font-bold text-white whitespace-nowrap tracking-tighter select-none">
           HISTORY
-        </h2>
+        </span>
       </div>
 
-      {/* 상단 타이틀 */}
-      <div className="absolute top-20 left-12 md:left-24 z-10">
+      {/* 상단 타이틀 (정상 플로우 배치로 겹침 방지) */}
+      <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-6xl">
+        <span className="section-badge-dark">K-DOORE HISTORY</span>
         <h2 className="text-apple-display-lg font-bold text-white mb-2">끊임없는 성장의 발자취</h2>
         <p className="text-apple-lead-airy text-apple-body-muted">케이두레가 걸어온 혁신과 상생의 기록</p>
       </div>
 
       {/* 가로 자동 스크롤 영역 (Marquee) */}
-      <div className="w-full mt-24">
+      <div className="relative z-10 w-full">
         <motion.div
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             ease: "linear",
-            duration: 40, // 40초 동안 1사이클
+            duration: 40,
             repeat: Infinity,
           }}
-          className="flex gap-16 w-max pl-12 md:pl-24"
+          className="flex gap-10 md:gap-14 w-max pl-6 md:pl-16"
         >
           {marqueeData.map((item, index) => (
             <div
               key={index}
-              className="relative w-[320px] md:w-[400px] shrink-0 group flex flex-col justify-center h-full py-12"
+              className="relative w-[300px] sm:w-[340px] md:w-[400px] shrink-0 group flex flex-col justify-start py-4"
             >
-              <div className="absolute -left-8 top-1/2 -translate-y-1/2 h-[70%] w-[1px] bg-white/10" />
-              
-              <div className="mb-6">
-                <span className="text-[70px] md:text-[100px] font-bold text-white/20 tracking-tighter group-hover:text-white/40 transition-colors duration-500 leading-none">
+              <div className="mb-5">
+                <span className="text-[64px] md:text-[88px] font-bold text-white/20 tracking-tighter group-hover:text-white/40 transition-colors duration-500 leading-none">
                   {item.year}
                 </span>
               </div>
-              
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors duration-500">
-                <h3 className="text-apple-display-md text-white font-bold mb-6">{item.title}</h3>
-                <ul className="space-y-4">
+
+              <div className="bg-white/5 backdrop-blur-md border border-white/10 p-7 sm:p-8 rounded-2xl hover:bg-white/10 transition-colors duration-500 flex-1">
+                <h3 className="text-xl md:text-2xl text-white font-bold mb-5">{item.title}</h3>
+                <ul className="space-y-3">
                   {item.events.map((event, eventIdx) => (
-                    <li key={eventIdx} className="flex items-start text-apple-body-muted text-[17px]">
-                      <span className="text-apple-primary mr-3 mt-0.5 font-bold">―</span>
+                    <li key={eventIdx} className="flex items-start text-apple-body-muted text-[15px] md:text-[16px]">
+                      <span className="text-apple-primary-on-dark mr-3 mt-0.5 font-bold">―</span>
                       <span className="leading-relaxed">{event}</span>
                     </li>
                   ))}

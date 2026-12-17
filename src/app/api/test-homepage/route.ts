@@ -8,15 +8,22 @@ export async function GET() {
     const { default: configPromise } = await import('@payload-config');
     const config = await configPromise;
     const payload = await getPayload({ config });
-    
-    console.log('Querying homepage global...');
-    const data = await payload.findGlobal({
-      slug: 'homepage',
-    });
-    
-    return NextResponse.json({ success: true, data });
-  } catch (error: any) {
-    console.error('Error fetching global:', error);
-    return NextResponse.json({ success: false, error: error.toString(), stack: error.stack }, { status: 500 });
+
+    const result: Record<string, unknown> = {};
+    try {
+      result.homepage = await payload.findGlobal({ slug: 'homepage' });
+    } catch (e: unknown) {
+      result.homepageError = String(e);
+    }
+
+    try {
+      result.about = await payload.findGlobal({ slug: 'about' });
+    } catch (e: unknown) {
+      result.aboutError = String(e);
+    }
+
+    return NextResponse.json(result);
+  } catch (error: unknown) {
+    return NextResponse.json({ error: String(error) }, { status: 500 });
   }
 }

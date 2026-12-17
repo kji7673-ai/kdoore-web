@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import TopNavBar from "@/components/TopNavBar";
 import Footer from "@/components/Footer";
 import LivePreviewComponent from "@/components/LivePreviewComponent";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,9 +21,6 @@ export const metadata: Metadata = {
   },
 };
 
-import Script from "next/script";
-import SmoothScroll from "@/components/SmoothScroll";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -30,10 +29,6 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <Script
@@ -51,7 +46,7 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body style={{ margin: 0, padding: 0 }}>
+      <body className="min-h-screen flex flex-col m-0 p-0">
         <SmoothScroll>
           <LivePreviewComponent />
           <TopNavBar />

@@ -26,7 +26,7 @@ export async function GET() {
     await client.end();
     
     return NextResponse.json({ success: true, tables: res.rows.map(r => r.table_name) });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.toString() }, { status: 500 });
+  } catch (error: unknown) {
+    return NextResponse.json({ success: false, error: String(error) }, { status: 500 });
   }
 }

@@ -1,19 +1,25 @@
 .heroSection {
   position: relative;
   width: 100%;
-  height: 50vh;
-  min-height: 400px;
+  min-height: 440px;
+  padding: 112px 24px 72px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background-color: #0A2540;
 }
 
 .heroBackground {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   z-index: 0;
-  opacity: 0.5;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 37, 64, 0.72) 0%, rgba(10, 37, 64, 0.88) 100%);
 }
 
 .heroContent {
@@ -21,30 +27,31 @@
   z-index: 10;
   max-width: 900px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 16px;
   text-align: center;
 }
 
 .sectionPadding {
-  padding: 120px 24px;
+  padding: 80px 24px;
 }
 
 .sectionHeader {
   text-align: center;
-  margin-bottom: 64px;
+  margin-bottom: 48px;
 }
 
 .sectionHeader p {
-  max-width: 600px;
+  max-width: 640px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .card {
   background-color: var(--canvas);
   border-radius: 18px;
+  border: 1px solid #e2e8f0;
   overflow: hidden;
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
@@ -53,8 +60,9 @@
 
 .cardImageWrapper {
   position: relative;
-  aspect-ratio: 4/3;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  background-color: #f1f5f9;
 }
 
 .cardImage {
@@ -66,56 +74,123 @@
 }
 
 .cardContent {
-  padding: 24px;
+  padding: 20px 24px;
+}
+
+.detailActionRow {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 28px;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 26px;
   background-color: var(--primary);
   color: var(--on-primary);
   border-radius: 9999px;
-  transition: background-color 0.2s ease;
-  font-size: 17px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-size: 15px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .button:hover {
   background-color: var(--primary-focus);
+  transform: translateY(-1px);
+}
+
+.buttonNavy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 26px;
+  background-color: #0A2540;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.buttonNavy:hover {
+  background-color: #1A365D;
+  transform: translateY(-1px);
+}
+
+.buttonOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  background-color: #FFFFFF;
+  color: #0A2540;
+  border: 1.5px solid #CBD5E0;
+  border-radius: 9999px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.buttonOutline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: #f8fafc;
 }
 
 .shoppingMallSection {
   text-align: center;
-  padding: 120px 24px;
+  padding: 88px 24px;
+  border-top: 1px solid #e2e8f0;
 }
 
 .shoppingMallSection p {
-  max-width: 700px;
-  margin: 0 auto 48px auto;
-  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto 36px auto;
+  line-height: 1.7;
 }
 
-/* Responsive adjustments */
 .heroTitle {
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
   margin-bottom: 16px;
+  color: #FFFFFF;
 }
 
 .heroSubtitle {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 400;
+  color: #E2E8F0;
 }
 
 @media (min-width: 768px) {
+  .sectionPadding {
+    padding: 104px 24px;
+  }
   .heroTitle {
-    font-size: 56px;
-    letter-spacing: -0.28px;
+    font-size: 52px;
+    letter-spacing: -0.02em;
   }
   .heroSubtitle {
-    font-size: 28px;
+    font-size: 22px;
   }
 }

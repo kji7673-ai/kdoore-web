@@ -12,15 +12,16 @@ export async function GET() {
     const { default: configPromise } = await import("@/payload.config")
     
     const config = await configPromise
-    const payload = await getPayload({ config })
+    await getPayload({ config })
     
     // Restore original
     Object.defineProperty(process.env, "NODE_ENV", { value: originalNodeEnv, writable: true })
     
     return NextResponse.json({ success: true, message: "DB Schema pushed with forced dev mode!" })
-  } catch (error: any) {
-    console.error(error)
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 })
+  } catch (error: unknown) {
+    console.error(error);
+    const message = error instanceof Error ? error.message : String(error);
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
 
