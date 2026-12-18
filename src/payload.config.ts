@@ -458,7 +458,7 @@ export default buildConfig({
             {
               label: 'Hero 배너',
               fields: [
-                { name: 'heroTitle', label: '배너 제목', type: 'text', defaultValue: '사회적기업 및 장애인표준사업장' },
+                { name: 'heroTitle', label: '배너 제목', type: 'text', defaultValue: '사회적기업 및 ESG 지원' },
                 { name: 'heroSubtitle', label: '배너 서브타이틀', type: 'textarea', defaultValue: '공공기관 우선구매 대상 기업이자,\n귀사의 장애인 의무고용부담금을 실질적으로 감면해 드리는 정부지원 파트너입니다.' },
               ]
             },
@@ -480,8 +480,8 @@ export default buildConfig({
             {
               label: '고용부담금 감면',
               fields: [
-                { name: 'benefit2Title', label: '섹션 제목', type: 'text', defaultValue: '장애인표준사업장 연계고용 혜택' },
-                { name: 'benefit2Desc', label: '섹션 설명', type: 'textarea', defaultValue: '장애인 의무고용률을 달성하지 못한 기업이 장애인표준사업장인 케이두레와 도급 계약을 맺거나 물품을 구매할 경우, 납부해야 할 부담금을 대폭 감면받을 수 있습니다.' },
+                { name: 'benefit2Title', label: '섹션 제목', type: 'text', defaultValue: '사회적기업 ESG 연계 혜택' },
+                { name: 'benefit2Desc', label: '섹션 설명', type: 'textarea', defaultValue: '인증 사회적기업인 케이두레와 도급 계약을 맺거나 물품을 구매할 경우, 공공기관 우선구매 실적 인정 및 ESG 경영평가 사회적 가치 실현에 기여할 수 있습니다.' },
                 {
                   name: 'benefit2Cards',
                   label: '상세 카드 리스트',
@@ -520,7 +520,7 @@ export default buildConfig({
               label: 'Hero 배너',
               fields: [
                 { name: 'heroTitle', label: '배너 제목', type: 'text', defaultValue: '두레몰' },
-                { name: 'heroSubtitle', label: '배너 서브타이틀', type: 'textarea', defaultValue: '장애인표준사업장 생산품 전용 쇼핑몰.\n기업에 필요한 모든 물품을 두레몰에서 편리하게 구매하고\n고용부담금 감면 혜택까지 받아보세요.' },
+                { name: 'heroSubtitle', label: '배너 서브타이틀', type: 'textarea', defaultValue: '사회적기업 케이두레가 운영하는 기업 전용 쇼핑몰.\n기업에 필요한 모든 물품을 두레몰에서 편리하게 구매하고\n공공기관 우선구매 및 ESG 가치 실현까지 함께하세요.' },
                 { name: 'heroBgImage', label: '배경 이미지', type: 'upload', relationTo: 'media' },
                 { name: 'linkUrl', label: '외부 링크', type: 'text', defaultValue: 'http://www.dooremall.kr' },
                 { name: 'linkText', label: '링크 텍스트', type: 'text', defaultValue: '두레몰 공식 홈페이지 가기' }

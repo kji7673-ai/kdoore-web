@@ -36,7 +36,7 @@ const MAX_QUESTION_LENGTH = 1000;
 
 const QUICK_PROMPTS: readonly string[] = [
   '건물종합관리(FM) 견적 절차는?',
-  '장애인표준사업장 부담금 감면 혜택이 궁금해요',
+  '사회적기업 우선구매 및 ESG 혜택이 궁금해요',
   '경비·미화·방역·저수조 통합 관리 가능한가요?',
   '두레몰 공공기관 우선구매 납품 문의',
   '오시는 길과 대표 연락처를 알려주세요',
@@ -308,7 +308,7 @@ export default function KdooreConsultChat({
             </p>
             <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#4A5568] sm:text-sm">
               위 추천 질문을 선택하시거나 아래 입력창에 궁금한 분야(시설유지관리 FM, 경비·보안,
-              환경미화·소독방역, 저수조 청소, 근로자파견, 장애인표준사업장 부담금 감면, 두레몰)를
+              환경미화·소독방역, 저수조 청소, 근로자파견, 사회적기업 우선구매, 두레몰)를
               입력해 보세요.
             </p>
           </div>
@@ -432,7 +432,7 @@ export default function KdooreConsultChat({
           enterKeyHint="send"
           aria-invalid={fieldInvalid || isOverLimit ? 'true' : 'false'}
           aria-describedby={chatError ? `${counterId} ${errorId}` : counterId}
-          placeholder="예: 건물종합관리(FM) 견적은 어떻게 진행되나요? / 장애인표준사업장 부담금 감면 조건이 궁금합니다."
+          placeholder="예: 건물종합관리(FM) 견적은 어떻게 진행되나요? / 사회적기업 우선구매 증빙 절차가 궁금합니다."
           className={`mt-2 w-full min-w-0 rounded-xl border bg-white px-4 py-3 text-base text-[#1A202C] placeholder:text-[#718096] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] ${
             fieldInvalid || isOverLimit
               ? 'border-red-500 focus:border-red-600'

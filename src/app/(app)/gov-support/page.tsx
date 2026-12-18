@@ -73,7 +73,7 @@ export default async function GovSupportPage() {
     {
       label: "고용부담금 감면",
       title: "최대 60% 감면 혜택",
-      desc: "장애인표준사업장 연계고용 시 부담금의 최대 60%까지 감면 가능",
+      desc: "사회적기업 우선구매 및 ESG 경영평가 사회적 가치 지표 반영",
       isHighlight: true,
     },
     {
@@ -104,7 +104,7 @@ export default async function GovSupportPage() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/legacy/main_banner_2.jpg"
-            alt="사회적기업 및 장애인표준사업장 안내 배너"
+            alt="사회적기업 및 ESG 지원 안내 배너"
             fill
             className="object-cover opacity-20"
             priority
@@ -114,7 +114,7 @@ export default async function GovSupportPage() {
         <div className="container mx-auto px-6 max-w-4xl relative z-10">
           <span className="section-badge-dark">SOCIAL ENTERPRISE &amp; ESG</span>
           <h1 className="text-apple-display-lg md:text-apple-hero-display font-bold mb-6 tracking-tight text-white">
-            {cmsData?.heroTitle?.trim() || "사회적기업 및 장애인표준사업장"}
+            {cmsData?.heroTitle?.trim() || "사회적기업 및 ESG 지원"}
           </h1>
           <p className="text-apple-lead-airy text-slate-200 max-w-2xl mx-auto whitespace-pre-wrap">
             {cmsData?.heroSubtitle?.trim() ||
@@ -166,7 +166,7 @@ export default async function GovSupportPage() {
               <div className="relative aspect-[4/3] rounded-apple-lg overflow-hidden border border-apple-hairline shadow-lg bg-gray-100">
                 <Image
                   src="/images/about/1626227909.jpg"
-                  alt="케이두레 사회적기업 및 장애인표준사업장 현장"
+                  alt="케이두레 사회적기업 및 ESG 지원 현장"
                   fill
                   className="object-cover"
                   unoptimized
@@ -183,11 +183,11 @@ export default async function GovSupportPage() {
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="section-badge-dark">LINKED EMPLOYMENT</span>
             <h2 className="text-apple-display-md font-bold mb-5 text-white">
-              {cmsData?.benefit2Title?.trim() || "장애인표준사업장 연계고용 혜택"}
+              {cmsData?.benefit2Title?.trim() || "사회적기업 ESG 연계 혜택"}
             </h2>
             <p className="text-apple-lead-airy text-slate-200 whitespace-pre-wrap">
               {cmsData?.benefit2Desc?.trim() ||
-                "장애인 의무고용률을 달성하지 못한 기업이 장애인표준사업장인 케이두레와 도급 계약을 맺거나 물품을 구매할 경우, 납부해야 할 부담금을 대폭 감면받을 수 있습니다."}
+                "인증 사회적기업인 케이두레와 도급 계약을 맺거나 물품을 구매할 경우, 공공기관 우선구매 실적 인정 및 ESG 경영평가 사회적 가치 실현에 기여할 수 있습니다."}
             </p>
           </div>
 
@@ -244,7 +244,7 @@ export default async function GovSupportPage() {
           <div className="rounded-2xl bg-[#0A2540] text-white p-8 sm:p-12 text-center shadow-xl">
             <span className="section-badge-dark">GOV SUPPORT CONSULTING</span>
             <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-              장애인표준사업장 부담금 감면 &amp; 우선구매 상담 요청
+              사회적기업 우선구매 &amp; ESG 상담 요청
             </h2>
             <p className="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto mb-8">
               기업별 고용부담금 감면 가능 금액 산정부터 수의계약·우선구매 증빙 서류 안내까지 전담 컨설턴트가
@@ -255,7 +255,7 @@ export default async function GovSupportPage() {
                 href="/inquiry"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-apple-primary hover:bg-apple-primary-focus px-7 py-3 text-[15px] font-semibold text-white transition-colors"
               >
-                장애인표준사업장 부담금 감면 &amp; 우선구매 상담 요청
+                사회적기업 우선구매 &amp; ESG 상담 요청
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <a

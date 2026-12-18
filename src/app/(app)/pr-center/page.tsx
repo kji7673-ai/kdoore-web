@@ -69,7 +69,7 @@ export default function PRCenterPage() {
             <div>
               <h2 className={styles.ctaTitle}>케이두레의 최신 사업 소식과 상담 안내</h2>
               <p className={styles.ctaDesc}>
-                안전보건관리계획, 통합 FM 운영, 장애인표준사업장 연계고용 혜택을 확인하고 바로 상담을 요청하세요.
+                안전보건관리계획, 통합 FM 운영, 사회적기업 우선구매 혜택을 확인하고 바로 상담을 요청하세요.
               </p>
             </div>
             <div className={styles.ctaButtons}>

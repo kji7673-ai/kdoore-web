@@ -331,6 +331,86 @@ function canUsePayloadDb(): boolean {
   return Boolean(dbUrl && !dbUrl.includes('placeholder'));
 }
 
+const DAILY_RSS_URL =
+  'https://news.google.com/rss/search?q=' +
+  encodeURIComponent('건물종합관리 OR 시설관리 OR 중대재해처벌법 OR 사회적기업') +
+  '&hl=ko&gl=KR&ceid=KR:ko';
+
+function decodeXmlEntities(text: string): string {
+  return text
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .trim();
+}
+
+function extractTag(block: string, tag: string): string {
+  const match = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i'));
+  return match ? decodeXmlEntities(match[1]) : '';
+}
+
+function inferRssCategory(title: string): NewsCategory {
+  if (/안전|중대재해|재해|점검|소방|보안|위생/.test(title)) return '안전·품질';
+  if (/장애인|표준사업장|사회적기업|ESG|지원|고용|우선구매/.test(title)) return '정부지원·ESG';
+  if (/수주|계약|인증|선정|협약|입찰/.test(title)) return '수주·인증';
+  return '사업소식';
+}
+
+function toIsoDate(pubDate: string): string {
+  const parsed = new Date(pubDate);
+  if (Number.isNaN(parsed.getTime())) {
+    return new Date().toISOString().slice(0, 10);
+  }
+  return parsed.toISOString().slice(0, 10);
+}
+
+export interface IndustryNewsItem {
+  id: string;
+  category: NewsCategory;
+  title: string;
+  date: string;
+  sourceLabel: string;
+  externalUrl: string;
+}
+
+export async function getDailyIndustryNews(): Promise<IndustryNewsItem[]> {
+  try {
+    const res = await fetch(DAILY_RSS_URL, {
+      next: { revalidate: 86400 },
+      signal: AbortSignal.timeout(3500),
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/gi) ?? [];
+    const items: IndustryNewsItem[] = [];
+
+    for (let i = 0; i < Math.min(itemMatches.length, 6); i += 1) {
+      const raw = itemMatches[i];
+      const rawTitle = extractTag(raw, 'title');
+      const link = extractTag(raw, 'link');
+      const pubDate = extractTag(raw, 'pubDate');
+      const source = extractTag(raw, 'source') || '업계 주요 소식';
+      const cleanTitle = rawTitle.replace(/\s*-\s*[^-]+$/, '').trim() || rawTitle;
+      if (!cleanTitle || !link) continue;
+
+      items.push({
+        id: `rss-${i + 1}`,
+        category: inferRssCategory(cleanTitle),
+        title: cleanTitle,
+        date: toIsoDate(pubDate),
+        sourceLabel: source,
+        externalUrl: link,
+      });
+    }
+    return items;
+  } catch {
+    return [];
+  }
+}
+
 export async function getKdooreNewsList(): Promise<NewsItem[]> {
   let cmsItems: NewsItem[] = [];
 

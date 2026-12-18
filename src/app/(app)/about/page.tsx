@@ -98,7 +98,7 @@ export default async function AboutPage() {
   const defaultCertifications: CertificationItem[] = [
     { id: "8.png", name: "대통령 표창" },
     { id: "2.png", name: "사회적가치 측정 우수" },
-    { id: "3.png", name: "장애인 표준사업장" },
+    
     { id: "4.png", name: "사회적기업 인증" },
     { id: "5.png", name: "주택관리업 등록" },
     { id: "6.png", name: "영업신고증" },
@@ -246,7 +246,7 @@ export default async function AboutPage() {
               <span className="section-badge-dark">CONSULTATION</span>
               <h3 className="text-2xl font-bold mb-2">온라인 상담 및 채팅 안내를 이용해 보세요</h3>
               <p className="text-slate-300 text-sm sm:text-base">
-                건물종합관리 견적, 현장 방문 진단, 장애인표준사업장 부담금 감면 문의를 바로 접수하실 수 있습니다.
+                건물종합관리 견적, 현장 방문 진단, 사회적기업 우선구매 문의를 바로 접수하실 수 있습니다.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">

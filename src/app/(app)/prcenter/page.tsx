@@ -105,7 +105,7 @@ export default async function PRCenterFeedPage() {
     },
     {
       id: "3",
-      title: "장애인표준사업장 연계고용 및 사회적기업 공공기관 우선구매 혜택 안내",
+      title: "사회적기업 공공기관 우선구매 및 ESG 경영 지원 안내",
       date: "2026.02.24",
       isoDate: "2026-02-24",
       type: "뉴스",

@@ -7,6 +7,7 @@ import {
   Building2,
   Calendar,
   Droplets,
+  ExternalLink,
   MessageSquareText,
   RotateCcw,
   Search,
@@ -17,6 +18,7 @@ import {
   Users2,
   Wrench,
 } from 'lucide-react';
+import type { IndustryNewsItem } from '@/lib/kdoore-news';
 import {
   NEWS_CATEGORIES,
   formatNewsDate,
@@ -27,6 +29,7 @@ import {
 
 export interface NewsListViewProps {
   items: NewsItem[];
+  industryNews?: IndustryNewsItem[];
   initialCategory?: NewsCategory | '전체';
   initialQuery?: string;
 }
@@ -50,7 +53,7 @@ const CATEGORY_META: Record<
   },
   '정부지원·ESG': {
     badgeClass: 'border-amber-200 bg-amber-50 text-amber-900',
-    subtitle: '장애인표준사업장 · 우선구매 · 두레몰 연계고용',
+    subtitle: '사회적기업 · 우선구매 · ESG 가치 실현',
   },
   '수주·인증': {
     badgeClass: 'border-[#0A2540]/20 bg-[#0A2540]/10 text-[#0A2540]',
@@ -61,7 +64,7 @@ const CATEGORY_META: Record<
 const CORE_HIGHLIGHT_KEYWORDS = new Set([
   '건물종합관리',
   '시설유지관리',
-  '장애인표준사업장',
+  '사회적기업',
   '안전보건관리계획',
 ]);
 
@@ -106,6 +109,7 @@ const CORE_SERVICES_QUICK_LINKS = [
 
 export default function NewsListView({
   items,
+  industryNews = [],
   initialCategory = '전체',
   initialQuery = '',
 }: NewsListViewProps) {
@@ -478,6 +482,78 @@ export default function NewsListView({
           </div>
         </div>
       </section>
+
+      {/* Daily Auto-Updated Industry News Section (Separated from Official K-Doore News) */}
+      {industryNews.length > 0 && (
+        <section
+          aria-labelledby="industry-news-heading"
+          className="border-t border-apple-divider-soft bg-white py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0055CC]/20 bg-[#0055CC]/5 px-3 py-1 text-xs font-semibold text-[#0055CC]">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>매일 자동 업데이트</span>
+                </div>
+                <h2
+                  id="industry-news-heading"
+                  className="mt-2.5 text-2xl font-bold tracking-tight text-apple-ink sm:text-3xl"
+                >
+                  오늘의 업계 동향
+                </h2>
+                <p className="mt-1 text-sm text-apple-ink-muted-80">
+                  건물종합관리 · 시설유지 · 중대재해 안전 · 장애인표준사업장 관련 최신 외부 뉴스입니다.
+                </p>
+              </div>
+              <span className="text-xs font-medium text-apple-ink-muted-48">
+                클릭 시 원문 기사로 이동합니다
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {industryNews.map((news) => (
+                <a
+                  key={news.id}
+                  href={news.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-apple-lg border border-apple-divider-soft bg-apple-surface-pearl p-5 transition-all hover:border-[#0055CC]/40 hover:bg-white hover:shadow-sm"
+                >
+                  <div>
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                          CATEGORY_META[news.category].badgeClass
+                        }`}
+                      >
+                        {news.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs text-apple-ink-muted-48">
+                        <Calendar className="h-3 w-3" aria-hidden="true" />
+                        {formatNewsDate(news.date)}
+                      </span>
+                    </div>
+                    <h3 className="line-clamp-2 text-base font-bold leading-snug text-apple-ink transition-colors group-hover:text-[#0055CC]">
+                      {news.title}
+                    </h3>
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between border-t border-apple-divider-soft pt-3 text-xs">
+                    <span className="truncate font-medium text-apple-ink-muted-80">
+                      {news.sourceLabel}
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#0055CC]">
+                      원문 보기
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

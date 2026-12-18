@@ -11,7 +11,7 @@ const fallbackTimelineData = [
   {
     year: "2015",
     title: "사업 인프라 확대",
-    events: ["장애인 표준사업장 등록", "콜센터업 등록"],
+    events: ["콜센터업 등록"],
   },
   {
     year: "2016",

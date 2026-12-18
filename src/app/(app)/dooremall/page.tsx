@@ -154,7 +154,7 @@ export default async function DooremallPage() {
           </h1>
           <p className="text-apple-lead-airy text-slate-200 max-w-2xl mx-auto whitespace-pre-wrap mb-10">
             {cmsData?.heroSubtitle?.trim() ||
-              "장애인표준사업장 생산품 전용 쇼핑몰.\n기업에 필요한 모든 물품을 두레몰에서 편리하게 구매하고\n고용부담금 감면 혜택까지 받아보세요."}
+              "사회적기업 케이두레가 운영하는 기업 전용 쇼핑몰.\n기업에 필요한 모든 물품을 두레몰에서 편리하게 구매하고\n공공기관 우선구매 및 ESG 가치 실현까지 함께하세요."}
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
@@ -279,7 +279,7 @@ export default async function DooremallPage() {
                 기업·관공서 대량 납품 및 우선구매 상담
               </h2>
               <p className="text-slate-200 text-sm sm:text-base">
-                정기 소모품 공급, 근무복 단체 주문, 장애인표준사업장 우선구매 증빙 서류 안내를 받아보세요.
+                정기 소모품 공급, 근무복 단체 주문, 사회적기업 우선구매 증빙 서류 안내를 받아보세요.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">

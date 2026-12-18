@@ -222,7 +222,7 @@ export default async function Home() {
     {
       icon: "Coexistence",
       title: "상생 (Coexistence)",
-      description: "장애인 표준사업장으로서의 확고한 책임감. 차별 없는 일자리 창출로 동반 성장의 길을 증명합니다.",
+      description: "인증 사회적기업으로서의 확고한 책임감. 차별 없는 일자리 창출로 동반 성장의 길을 증명합니다.",
     },
     {
       icon: "Innovation",
@@ -609,7 +609,7 @@ export default async function Home() {
                   고용부담금 감면 안내
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed mb-7">
-                  건물종합관리(FM), 경비·보안, 위생미화·방역, 저수조 청소부터 장애인표준사업장 연계고용 감면까지
+                  건물종합관리(FM), 경비·보안, 위생미화·방역, 저수조 청소부터 사회적기업 우선구매 지원까지
                   케이두레 상담 채팅 어시스턴트와 온라인 접수 창구에서 즉시 확인하세요.
                 </p>
 

@@ -125,7 +125,7 @@ export default function BusinessPage() {
           <span className="section-badge">DOOREMALL &amp; CONSULTING</span>
           <h2 className="text-display-md mb-6 text-ink">온라인 쇼핑몰 및 맞춤 상담</h2>
           <p className="text-body-strong text-ink-muted-80">
-            케이두레는 장애인표준사업장 전용몰 두레몰과 맞춤형 건물관리 상담 창구를 함께 운영하고 있습니다.
+            케이두레는 사회적기업 전용몰 두레몰과 맞춤형 건물관리 상담 창구를 함께 운영하고 있습니다.
             <br />
             물품 구매와 시설관리 위탁을 연계해 비용 절감과 고용부담금 감면 혜택을 동시에 확인해 보세요.
           </p>
