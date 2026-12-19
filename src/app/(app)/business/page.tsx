@@ -136,7 +136,7 @@ export default function BusinessPage() {
           <p className="text-body-strong text-ink-muted-80">
             케이두레는 사회적기업 전용몰 두레몰과 맞춤형 건물관리 상담 창구를 함께 운영하고 있습니다.
             <br />
-            물품 구매와 시설관리 위탁을 연계해 비용 절감과 고용부담금 감면 혜택을 동시에 확인해 보세요.
+            물품 구매와 시설관리 위탁을 연계해 비용 절감과 사회적기업 우선구매·ESG 혜택을 동시에 확인해 보세요.
           </p>
 
           <div className={styles.buttonGroup}>

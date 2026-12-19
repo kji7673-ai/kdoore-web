@@ -61,8 +61,8 @@ export default function InquiryPage() {
             케이두레 맞춤 상담 &amp; 온라인 문의
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-            건물종합관리(FM)·경비보안·환경미화·소독방역·저수조 청소·사회적기업 우선구매
-            감면·두레몰 납품까지 채팅 안내로 먼저 확인하고 온라인으로 바로 접수하세요.
+            건물종합관리(FM)·경비보안·환경미화·소독방역·저수조 청소·사회적기업 우선구매·두레몰 납품까지
+            채팅 안내로 먼저 확인하고 온라인으로 바로 접수하세요.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">

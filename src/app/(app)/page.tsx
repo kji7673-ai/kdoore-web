@@ -143,6 +143,10 @@ function normalizeWorkforceText(text: string): string {
   return text.replace(/300(\+?명|\s*명\s*이상)/g, "720+명");
 }
 
+function hasCancelledCertClaim(text: string | null | undefined): boolean {
+  return /장애인|표준사업장|부담금|연계고용/.test(text ?? "");
+}
+
 function normalizeCtaLink(raw: string | null | undefined, fallback = "/services"): string {
   const trimmed = (raw ?? "").trim();
   if (!trimmed || trimmed === "/about#contact") {
@@ -171,14 +175,16 @@ export default async function Home() {
   const rawHeroBadge = cmsData?.heroBadge?.trim() || "전국 720+명 전문 인력 · 12년 업력";
   const heroBadge = normalizeWorkforceText(rawHeroBadge);
   const heroTitleLines = (cmsData?.heroTitle?.trim() || "숫자로 증명하는 완벽한 시설관리").split(/\n|<br\s*\/?>/i);
+  const rawHeroSubtitle = cmsData?.heroSubtitle?.trim();
   const heroSubtitle =
-    cmsData?.heroSubtitle?.trim() ||
-    "12년간 축적된 노하우와 100% 고객 만족 시스템으로\n장애인고용부담금 최대 60% 감면 혜택과 프리미엄 관리 솔루션을 제공합니다.";
+    rawHeroSubtitle && !hasCancelledCertClaim(rawHeroSubtitle)
+      ? rawHeroSubtitle
+      : "12년간 축적된 노하우와 전국 317개 현장 책임 운영 시스템으로\n인증 사회적기업 우선구매 지원과 프리미엄 건물종합관리 솔루션을 제공합니다.";
   const heroBgImage = normalizeMediaUrl(cmsData?.heroBgImage, "/images/legacy/main_banner_1.jpg");
 
   const defaultHighlights: Array<{ value: number; suffix: string; title: string; description: string }> = [
     { value: Math.max(12, new Date().getFullYear() - 2014), suffix: "+", title: "업력", description: "축적된 전문 관리 노하우" },
-    { value: 60, suffix: "%", title: "감면 혜택", description: "장애인고용부담금 최대 감면율" },
+    { value: 317, suffix: "+", title: "전국 운영 현장", description: "공공·교육·기업 통합 관리 실적" },
     { value: 720, suffix: "+명", title: "전국 전문 임직원", description: "전국 317개 현장에서 활약하는 케이두레인" },
     { value: 100, suffix: "%", title: "고객 만족", description: "신뢰 기반의 책임 운영제" },
   ];
@@ -187,6 +193,9 @@ export default async function Home() {
     cmsData?.highlights && cmsData.highlights.length > 0
       ? cmsData.highlights.map((h) => {
           const title = h.title?.trim() || "핵심 지표";
+          if (hasCancelledCertClaim(title) || hasCancelledCertClaim(h.description) || title.includes("감면")) {
+            return { value: 317, suffix: "+", title: "전국 운영 현장", description: "공공·교육·기업 통합 관리 실적" };
+          }
           const isWorkforce = title.includes("인력") || title.includes("임직원");
           const value = isWorkforce && (h.value === 300 || !h.value) ? 720 : (h.value ?? 0);
           return {
@@ -235,7 +244,7 @@ export default async function Home() {
       ? cmsData.coreValues.map((cv) => ({
           icon: cv.icon?.trim() || "Safety",
           title: cv.title?.trim() || "핵심 가치",
-          description: normalizeWorkforceText(cv.description?.trim() || ""),
+          description: normalizeWorkforceText(cv.description?.trim() || "").replace(/장애인\s*표준사업장/g, "인증 사회적기업"),
         }))
       : defaultCoreValues;
 
@@ -590,7 +599,7 @@ export default async function Home() {
                 <h3 className="text-2xl sm:text-[28px] font-bold leading-snug mb-4">
                   시설별 맞춤 견적과
                   <br />
-                  고용부담금 감면 안내
+                  사회적기업 우선구매 안내
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed mb-7">
                   건물종합관리(FM), 경비·보안, 위생미화·방역, 저수조 청소부터 사회적기업 우선구매 지원까지
@@ -600,7 +609,7 @@ export default async function Home() {
                 <ul className="space-y-3 mb-8 text-sm text-slate-100">
                   <li className="flex items-center gap-2.5">
                     <CheckCircle className="w-4 h-4 text-[#63B3ED] shrink-0" aria-hidden="true" />
-                    <span>채팅방에서 서비스·인증·부담금 감면 내용 사전 안내</span>
+                    <span>채팅방에서 서비스·인증·우선구매 혜택 사전 안내</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <CheckCircle className="w-4 h-4 text-[#63B3ED] shrink-0" aria-hidden="true" />

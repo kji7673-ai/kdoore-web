@@ -105,7 +105,7 @@ export default function DiagramTalent() {
             </li>
             <li className="flex items-start gap-2 text-apple-ink-muted-80 text-[14px]">
               <ChevronRight className="w-4 h-4 text-apple-primary shrink-0 mt-0.5 opacity-70" />
-              <span>수의계약 대상 업체 (장애인 의무고용 특례 적용)</span>
+              <span>공공기관 우선구매 대상 (인증 사회적기업 수의계약 요건 충족)</span>
             </li>
           </ul>
         </div>

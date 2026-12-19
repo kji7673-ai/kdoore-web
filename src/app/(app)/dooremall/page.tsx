@@ -191,7 +191,9 @@ export default async function DooremallPage() {
               {cmsData?.benefitsTitle?.trim() || "두레몰 이용 혜택"}
             </h2>
             <p className="text-apple-body text-apple-ink-muted-80">
-              {cmsData?.benefitsSubtitle?.trim() || "합리적인 가격과 확실한 감면 혜택을 동시에 누리세요."}
+              {cmsData?.benefitsSubtitle?.trim() && !cmsData.benefitsSubtitle.includes("감면")
+                ? cmsData.benefitsSubtitle.trim()
+                : "합리적인 가격과 공공기관 우선구매·ESG 혜택을 동시에 누리세요."}
             </p>
           </div>
 

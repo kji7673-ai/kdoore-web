@@ -459,7 +459,7 @@ export default buildConfig({
               label: 'Hero 배너',
               fields: [
                 { name: 'heroTitle', label: '배너 제목', type: 'text', defaultValue: '사회적기업 및 ESG 지원' },
-                { name: 'heroSubtitle', label: '배너 서브타이틀', type: 'textarea', defaultValue: '공공기관 우선구매 대상 기업이자,\n귀사의 장애인 의무고용부담금을 실질적으로 감면해 드리는 정부지원 파트너입니다.' },
+                { name: 'heroSubtitle', label: '배너 서브타이틀', type: 'textarea', defaultValue: '공공기관 우선구매 대상 인증 사회적기업이자,\n귀사의 ESG 경영과 사회적 가치 실현을 함께하는 든든한 파트너입니다.' },
               ]
             },
             {
@@ -478,7 +478,7 @@ export default buildConfig({
               ]
             },
             {
-              label: '고용부담금 감면',
+              label: 'ESG 연계 혜택',
               fields: [
                 { name: 'benefit2Title', label: '섹션 제목', type: 'text', defaultValue: '사회적기업 ESG 연계 혜택' },
                 { name: 'benefit2Desc', label: '섹션 설명', type: 'textarea', defaultValue: '인증 사회적기업인 케이두레와 도급 계약을 맺거나 물품을 구매할 경우, 공공기관 우선구매 실적 인정 및 ESG 경영평가 사회적 가치 실현에 기여할 수 있습니다.' },
@@ -530,7 +530,7 @@ export default buildConfig({
               label: '이용 혜택',
               fields: [
                 { name: 'benefitsTitle', label: '섹션 제목', type: 'text', defaultValue: '두레몰 이용 혜택' },
-                { name: 'benefitsSubtitle', label: '섹션 서브타이틀', type: 'text', defaultValue: '합리적인 가격과 확실한 감면 혜택을 동시에 누리세요.' },
+                { name: 'benefitsSubtitle', label: '섹션 서브타이틀', type: 'text', defaultValue: '합리적인 가격과 공공기관 우선구매·ESG 혜택을 동시에 누리세요.' },
                 {
                   name: 'benefits',
                   label: '혜택 항목',

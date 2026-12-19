@@ -95,13 +95,13 @@ const CORE_SERVICES_QUICK_LINKS = [
   },
   {
     title: '맞춤형 근로자파견 · 정부지원',
-    desc: '사회적기업 우선구매 및 고용부담금 최대 60% 감면',
+    desc: '인증 사회적기업 우선구매 및 ESG 가치 실현 지원',
     href: '/gov-support',
     icon: Users2,
   },
   {
     title: '두레몰 B2B 전용 납품',
-    desc: '장애인표준사업장 생산 위생·안전용품·근무복',
+    desc: '사회적기업 전용 위생·안전용품·근무복 B2B 공급',
     href: '/dooremall',
     icon: ShoppingBag,
   },
@@ -215,7 +215,7 @@ export default function NewsListView({
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-apple-lead text-[#CBD5E1]">
             건물종합관리, 시설유지관리(FM), 안전보건관리계획, 경비보안·위생방역 운영 사례와
-            장애인표준사업장·사회적기업 정부지원 소식을 한곳에서 확인하세요.
+            인증 사회적기업 우선구매·ESG 지원 소식을 한곳에서 확인하세요.
           </p>
         </div>
       </section>
@@ -306,7 +306,7 @@ export default function NewsListView({
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="제목 · 키워드(FM, 방역, 부담금 등) 검색"
+                  placeholder="제목 · 키워드(FM, 방역, 우선구매 등) 검색"
                   className="min-h-[44px] w-full min-w-0 rounded-full border border-apple-hairline bg-apple-surface-pearl py-2 pr-4 pl-10 text-sm text-apple-ink placeholder:text-apple-ink-muted-60 focus:border-[#0055CC] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
                 />
               </div>
@@ -508,7 +508,7 @@ export default function NewsListView({
                   시설 규모와 예산에 맞는 맞춤 관리 제안이 필요하신가요?
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
-                  상담 채팅 어시스턴트로 서비스·고용부담금 감면 혜택을 먼저 확인하고, 온라인
+                  상담 채팅 어시스턴트로 서비스·우선구매 혜택을 먼저 확인하고, 온라인
                   견적 문의까지 한 번에 이어가실 수 있습니다.
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
@@ -552,7 +552,7 @@ export default function NewsListView({
                   오늘의 업계 동향
                 </h2>
                 <p className="mt-1 text-sm text-apple-ink-muted-80">
-                  건물종합관리 · 시설유지 · 중대재해 안전 · 장애인표준사업장 관련 최신 외부 뉴스입니다.
+                  건물종합관리 · 시설유지 · 중대재해 안전 · 사회적기업 관련 최신 외부 뉴스입니다.
                 </p>
               </div>
               <span className="text-xs font-medium text-apple-ink-muted-60">

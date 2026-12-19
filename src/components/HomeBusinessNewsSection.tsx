@@ -29,7 +29,7 @@ const CATEGORY_CHIP_HOVER: Record<NewsCategory, string> = {
 const CORE_HIGHLIGHT_KEYWORDS = new Set([
   '건물종합관리',
   '시설유지관리',
-  '장애인표준사업장',
+  '사회적기업',
   '안전보건관리계획',
 ]);
 
@@ -58,8 +58,8 @@ export default function HomeBusinessNewsSection({
               케이두레 사업 소식
             </h2>
             <p className="mt-3 max-w-2xl text-apple-body text-apple-ink-muted-80">
-              시설유지관리(FM), 경비·보안, 위생방역·저수조 관리부터 장애인표준사업장 연계고용 및
-              공공기관 우선구매 혜택까지 케이두레의 최신 현장 소식을 전해드립니다.
+              시설유지관리(FM), 경비·보안, 위생방역·저수조 관리부터 인증 사회적기업 공공기관 우선구매 및
+              ESG 경영 지원까지 케이두레의 최신 현장 소식을 전해드립니다.
             </p>
 
             {/* Operational status badges */}

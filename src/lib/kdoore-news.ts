@@ -80,23 +80,23 @@ const BASELINE_NEWS_ITEMS: readonly NewsItem[] = [
     id: '3',
     slug: 'kdoore-gov-esg-benefit',
     category: '정부지원·ESG',
-    title: '장애인표준사업장 연계고용 및 사회적기업 공공기관 우선구매 혜택 안내',
+    title: '인증 사회적기업 공공기관 우선구매 및 ESG 경영 지원 안내',
     summary:
-      '인증 사회적기업이자 장애인표준사업장인 케이두레와 건물종합관리 도급 계약 또는 두레몰 물품 구매를 체결하면 공공기관 우선구매 실적 인정과 장애인고용부담금 최대 60% 감면 혜택을 받을 수 있습니다.',
+      '인증 사회적기업인 케이두레와 건물종합관리 도급 계약 또는 두레몰 물품 구매를 체결하면 공공기관 우선구매 실적 인정과 수의계약 요건 충족, ESG 사회적 가치 실현 성과를 함께 확보할 수 있습니다.',
     highlights: [
-      '장애인 의무고용 미달 기업이 케이두레와 연계고용 도급 계약 시 부담금 납부액의 최대 60% 감면',
       '국가·지자체·공기업·준정부기관의 사회적기업 우선구매 대상 기업으로 수의계약 및 가점 요건 충족',
-      '한국장애인고용공단 연계고용 부담금 감면 신청에 필요한 도급계약서·이행증빙 서류 원스톱 지원',
+      '공공기관 우선구매 실적 증빙에 필요한 인증서·도급계약서·이행증빙 서류 원스톱 지원',
+      '취약계층 및 제대군인 양질의 일자리 창출을 통한 사회적 책임(CSR) 이행 기여',
       'ESG 경영 평가 및 공공기관 경영평가 내 사회적 가치 실현 지표에 직접 반영',
     ],
     impactNote:
-      '필수적인 건물관리·미화·소독 예산을 그대로 집행하면서 연간 고용부담금 지출을 절감하고 ESG 성과를 확보할 수 있습니다.',
+      '필수적인 건물관리·미화·소독 예산을 그대로 집행하면서 공공기관 우선구매 실적과 ESG 성과를 동시에 확보할 수 있습니다.',
     keywords: [
-      '장애인표준사업장',
-      '고용부담금감면',
       '사회적기업',
       '우선구매',
+      '수의계약',
       'ESG경영',
+      '사회적가치',
     ],
     date: '2026-02-24',
     sourceLabel: '케이두레 정부지원·ESG센터',
@@ -155,23 +155,23 @@ const BASELINE_NEWS_ITEMS: readonly NewsItem[] = [
     id: '6',
     slug: 'kdoore-dooremall-b2b',
     category: '정부지원·ESG',
-    title: "장애인표준사업장 생산품 전용몰 '두레몰' 기업·관공서 B2B 납품 서비스 안내",
+    title: "사회적기업 B2B 전용 쇼핑몰 '두레몰' 기업·관공서 납품 서비스 안내",
     summary:
-      '케이두레가 운영하는 장애인표준사업장 전용몰 두레몰(Dooremall)을 통해 위생용품, 청소자재, 안전용품, 근무복·단체복 등 기업과 관공서의 필수 소모품을 합리적인 가격에 공급합니다.',
+      '인증 사회적기업 케이두레가 운영하는 전용몰 두레몰(Dooremall)을 통해 위생용품, 청소자재, 안전용품, 근무복·단체복 등 기업과 관공서의 필수 소모품을 합리적인 가격에 공급합니다.',
     highlights: [
       '사업장 청소·방역·시설관리에 필요한 위생용품, 안전장비, 근무복 등 B2B 맞춤형 품목 구성',
-      '장애인표준사업장 생산품 구매를 통한 장애인고용부담금 감면 및 공공기관 우선구매 실적 연계',
+      '사회적기업 제품 구매를 통한 공공기관 우선구매 실적 및 ESG 상생 조달 연계',
       '정기 납품 계약 및 대량 발주 시 기관·기업 예산에 맞춘 전담 견적 및 신속 직배송 지원',
       '세금계산서·우선구매 확인서 등 공공 및 기업 회계 증빙 서류 간편 발급',
     ],
     impactNote:
-      '건물관리 소모품과 근무복을 두레몰로 일원화하면 구매 단가 절감과 정부지원·ESG 실적 인정을 동시에 달성할 수 있습니다.',
+      '건물관리 소모품과 근무복을 두레몰로 일원화하면 구매 단가 절감과 공공기관 우선구매·ESG 실적 인정을 동시에 달성할 수 있습니다.',
     keywords: [
       '두레몰',
       '우선구매',
       '위생용품',
       '근무복공급',
-      '장애인표준사업장',
+      '사회적기업',
     ],
     date: '2026-01-15',
     sourceLabel: '케이두레 두레몰사업팀',
@@ -230,18 +230,17 @@ function inferCategoryAndKeywords(title: string, bodyText: string): {
   }
 
   if (
-    combined.includes('장애인') ||
     combined.includes('사회적기업') ||
-    combined.includes('부담금') ||
     combined.includes('우선구매') ||
     combined.includes('두레몰') ||
-    combined.includes('ESG')
+    combined.includes('ESG') ||
+    combined.includes('상생')
   ) {
     return {
       category: '정부지원·ESG',
-      keywords: ['장애인표준사업장', '사회적기업', '고용부담금감면', '우선구매'],
+      keywords: ['사회적기업', '우선구매', 'ESG경영', '두레몰'],
       impactNote:
-        '공공기관 우선구매 실적 및 민간기업 장애인고용부담금 감면 혜택 검토 시 참고할 수 있습니다.',
+        '공공기관 우선구매 실적 및 민간기업 ESG 상생 조달 검토 시 참고할 수 있습니다.',
       sourceLabel: '케이두레 정부지원·ESG센터',
     };
   }
@@ -354,7 +353,7 @@ function extractTag(block: string, tag: string): string {
 
 function inferRssCategory(title: string): NewsCategory {
   if (/안전|중대재해|재해|점검|소방|보안|위생/.test(title)) return '안전·품질';
-  if (/장애인|표준사업장|사회적기업|ESG|지원|고용|우선구매/.test(title)) return '정부지원·ESG';
+  if (/사회적기업|ESG|지원|고용|우선구매/.test(title)) return '정부지원·ESG';
   if (/수주|계약|인증|선정|협약|입찰/.test(title)) return '수주·인증';
   return '사업소식';
 }
@@ -429,9 +428,12 @@ export async function getKdooreNewsList(): Promise<NewsItem[]> {
         PAYLOAD_TIMEOUT_MS
       );
       if (Array.isArray(result.docs)) {
-        cmsItems = result.docs.map((doc) =>
-          mapCmsDocToNewsItem(doc as PayloadNewsDoc)
-        );
+        cmsItems = result.docs
+          .map((doc) => mapCmsDocToNewsItem(doc as PayloadNewsDoc))
+          .filter(
+            (item) =>
+              !/장애인\s*표준사업장|고용부담금/.test(`${item.title} ${item.summary}`)
+          );
       }
     } catch (error) {
       console.warn('Payload news query failed, using baseline news:', error);

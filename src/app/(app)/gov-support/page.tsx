@@ -31,6 +31,10 @@ interface GovSupportGlobalData {
 
 const DEFAULT_VIDEO_ID = "DKPkOXFlY10";
 
+function hasCancelledCertClaim(text: string | null | undefined): boolean {
+  return /장애인|표준사업장|부담금|연계고용|60%/.test(text ?? "");
+}
+
 function normalizeVideoId(raw: string | null | undefined): string {
   const trimmed = (raw ?? "").trim();
   if (!trimmed || trimmed === "dQw4w9WgXcQ" || !/^[a-zA-Z0-9_-]{6,20}$/.test(trimmed)) {
@@ -71,9 +75,9 @@ export default async function GovSupportPage() {
 
   const defaultBenefit2Cards: Benefit2Card[] = [
     {
-      label: "고용부담금 감면",
-      title: "최대 60% 감면 혜택",
-      desc: "사회적기업 우선구매 및 ESG 경영평가 사회적 가치 지표 반영",
+      label: "공공기관 우선구매",
+      title: "수의계약 및 가점 반영",
+      desc: "국가·지자체·공공기관 사회적기업 우선구매 실적 인정 및 ESG 지표 반영",
       isHighlight: true,
     },
     {
@@ -90,10 +94,42 @@ export default async function GovSupportPage() {
     },
   ];
 
+  const hasStaleBenefit2Cards =
+    cmsData?.benefit2Cards?.some(
+      (c) =>
+        hasCancelledCertClaim(c.label) ||
+        hasCancelledCertClaim(c.title) ||
+        hasCancelledCertClaim(c.desc)
+    ) ?? false;
+
   const benefit2Cards =
-    cmsData?.benefit2Cards && cmsData.benefit2Cards.length > 0
+    cmsData?.benefit2Cards && cmsData.benefit2Cards.length > 0 && !hasStaleBenefit2Cards
       ? cmsData.benefit2Cards
       : defaultBenefit2Cards;
+
+  const rawHeroTitle = cmsData?.heroTitle?.trim();
+  const heroTitle =
+    rawHeroTitle && !hasCancelledCertClaim(rawHeroTitle)
+      ? rawHeroTitle
+      : "사회적기업 및 ESG 지원";
+
+  const rawHeroSubtitle = cmsData?.heroSubtitle?.trim();
+  const heroSubtitle =
+    rawHeroSubtitle && !hasCancelledCertClaim(rawHeroSubtitle)
+      ? rawHeroSubtitle
+      : "공공기관 우선구매 대상 인증 사회적기업이자,\n귀사의 ESG 경영과 사회적 가치 실현을 함께하는 든든한 파트너입니다.";
+
+  const rawBenefit2Title = cmsData?.benefit2Title?.trim();
+  const benefit2Title =
+    rawBenefit2Title && !hasCancelledCertClaim(rawBenefit2Title)
+      ? rawBenefit2Title
+      : "사회적기업 ESG 연계 혜택";
+
+  const rawBenefit2Desc = cmsData?.benefit2Desc?.trim();
+  const benefit2Desc =
+    rawBenefit2Desc && !hasCancelledCertClaim(rawBenefit2Desc)
+      ? rawBenefit2Desc
+      : "인증 사회적기업인 케이두레와 도급 계약을 맺거나 물품을 구매할 경우, 공공기관 우선구매 실적 인정 및 ESG 경영평가 사회적 가치 실현에 기여할 수 있습니다.";
 
   const videoId = normalizeVideoId(cmsData?.videoId);
 
@@ -114,18 +150,17 @@ export default async function GovSupportPage() {
         <div className="container mx-auto px-6 max-w-4xl relative z-10">
           <span className="section-badge-dark">SOCIAL ENTERPRISE &amp; ESG</span>
           <h1 className="text-apple-display-lg md:text-apple-hero-display font-bold mb-6 tracking-tight text-white">
-            {cmsData?.heroTitle?.trim() || "사회적기업 및 ESG 지원"}
+            {heroTitle}
           </h1>
           <p className="text-apple-lead-airy text-slate-200 max-w-2xl mx-auto whitespace-pre-wrap">
-            {cmsData?.heroSubtitle?.trim() ||
-              "공공기관 우선구매 대상 기업이자,\n귀사의 장애인 의무고용부담금을 실질적으로 감면해 드리는 정부지원 파트너입니다."}
+            {heroSubtitle}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
             <Link
               href="/inquiry"
               className="btn-pill-primary focus-visible:outline-[#63B3ED]"
             >
-              부담금 감면·우선구매 상담
+              우선구매·ESG 지원 상담
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
@@ -133,7 +168,7 @@ export default async function GovSupportPage() {
               className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
             >
               <MessageSquareText className="w-4 h-4" aria-hidden="true" />
-              채팅방에서 감면 조건 확인
+              채팅방에서 우선구매 안내 확인
             </Link>
           </div>
         </div>
@@ -177,17 +212,16 @@ export default async function GovSupportPage() {
         </div>
       </section>
 
-      {/* 장애인표준사업장 혜택 */}
+      {/* 사회적기업 ESG 연계 혜택 */}
       <section className="py-20 md:py-24 bg-apple-surface-tile-1 text-white">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="section-badge-dark">LINKED EMPLOYMENT</span>
+            <span className="section-badge-dark">ESG &amp; SOCIAL VALUE</span>
             <h2 className="text-apple-display-md font-bold mb-5 text-white">
-              {cmsData?.benefit2Title?.trim() || "사회적기업 ESG 연계 혜택"}
+              {benefit2Title}
             </h2>
             <p className="text-apple-lead-airy text-slate-200 whitespace-pre-wrap">
-              {cmsData?.benefit2Desc?.trim() ||
-                "인증 사회적기업인 케이두레와 도급 계약을 맺거나 물품을 구매할 경우, 공공기관 우선구매 실적 인정 및 ESG 경영평가 사회적 가치 실현에 기여할 수 있습니다."}
+              {benefit2Desc}
             </p>
           </div>
 
@@ -248,7 +282,7 @@ export default async function GovSupportPage() {
               사회적기업 우선구매 &amp; ESG 상담 요청
             </h2>
             <p className="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto mb-8">
-              기업별 고용부담금 감면 가능 금액 산정부터 수의계약·우선구매 증빙 서류 안내까지 전담 컨설턴트가
+              공공기관 우선구매 실적 산정부터 수의계약·사회적기업 증빙 서류 안내까지 전담 컨설턴트가
               신속하게 지원해 드립니다.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
