@@ -98,9 +98,9 @@ export default async function GovSupportPage() {
   const videoId = normalizeVideoId(cmsData?.videoId);
 
   return (
-    <main className="bg-apple-canvas-parchment text-apple-ink min-h-screen pt-16 pb-12">
+    <div className="bg-apple-canvas-parchment text-apple-ink min-h-screen">
       {/* Hero Section (High-contrast Deep Navy banner) */}
-      <section className="relative bg-[#0A2540] text-white text-center py-24 md:py-28 overflow-hidden border-b border-[#1A365D]">
+      <section className="relative bg-[#0A2540] text-white text-center pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden border-b border-[#1A365D]">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/legacy/main_banner_2.jpg"
@@ -123,14 +123,14 @@ export default async function GovSupportPage() {
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
             <Link
               href="/inquiry"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-apple-primary hover:bg-apple-primary-focus px-7 py-2.5 text-sm font-semibold text-white transition-colors"
+              className="btn-pill-primary focus-visible:outline-[#63B3ED]"
             >
               부담금 감면·우선구매 상담
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="/inquiry#consult-chat"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-white/12 hover:bg-white/22 border border-white/25 px-6 py-2.5 text-sm font-semibold text-white transition-colors"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
             >
               <MessageSquareText className="w-4 h-4" aria-hidden="true" />
               채팅방에서 감면 조건 확인
@@ -230,6 +230,7 @@ export default async function GovSupportPage() {
             <iframe
               src={`https://www.youtube.com/embed/${videoId}`}
               title="케이두레 정부지원기업 홍보 영상"
+              loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               className="absolute top-0 left-0 w-full h-full border-0"
@@ -253,14 +254,14 @@ export default async function GovSupportPage() {
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <Link
                 href="/inquiry"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-apple-primary hover:bg-apple-primary-focus px-7 py-3 text-[15px] font-semibold text-white transition-colors"
+                className="btn-pill-primary focus-visible:outline-[#63B3ED]"
               >
                 사회적기업 우선구매 &amp; ESG 상담 요청
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <a
                 href="tel:02-2668-0311"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white/12 hover:bg-white/22 border border-white/25 px-6 py-3 text-[15px] font-semibold text-white transition-colors"
+                className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 02-2668-0311
@@ -269,6 +270,6 @@ export default async function GovSupportPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

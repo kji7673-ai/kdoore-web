@@ -88,7 +88,7 @@ export default function HomeBusinessNewsSection({
                 <Link
                   key={category}
                   href={`/news?category=${encodeURIComponent(category)}`}
-                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] ${CATEGORY_BADGE_STYLES[category]} ${CATEGORY_CHIP_HOVER[category]}`}
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] ${CATEGORY_BADGE_STYLES[category]} ${CATEGORY_CHIP_HOVER[category]}`}
                 >
                   <span>{category}</span>
                   <span className="rounded-full bg-white/85 px-1.5 py-0.5 text-[11px] font-bold text-[#1D1D1F]">
@@ -101,7 +101,7 @@ export default function HomeBusinessNewsSection({
 
           <Link
             href="/news"
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#0A2540] px-7 py-3 text-[15px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#0055CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#0A2540] px-7 py-3 text-[15px] font-semibold text-white transition-all motion-safe:hover:-translate-y-0.5 hover:bg-[#0055CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
           >
             <span>전체 소식 보기</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -118,7 +118,7 @@ export default function HomeBusinessNewsSection({
             </p>
             <Link
               href="/news"
-              className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#0055CC] px-4 py-2 text-xs font-semibold text-[#0055CC] transition-colors hover:bg-[#0055CC] hover:text-white"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#0055CC] px-4 py-2 text-xs font-semibold text-[#0055CC] transition-colors hover:bg-[#0055CC] hover:text-white"
             >
               사업 소식 페이지로 이동
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -132,7 +132,7 @@ export default function HomeBusinessNewsSection({
                 <Link
                   key={item.id}
                   href={targetHref}
-                  className="group flex min-w-0 flex-col justify-between rounded-apple-lg border border-apple-divider-soft bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#0055CC] hover:shadow-[0_12px_28px_rgba(10,37,64,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] sm:p-6"
+                  className="group flex min-w-0 flex-col justify-between rounded-apple-lg border border-apple-divider-soft bg-white p-5 transition-all duration-200 motion-safe:hover:-translate-y-1 hover:border-[#0055CC] hover:shadow-[0_12px_28px_rgba(10,37,64,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] sm:p-6"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center justify-between gap-2">
@@ -150,7 +150,7 @@ export default function HomeBusinessNewsSection({
                       </div>
                       <time
                         dateTime={item.date}
-                        className="text-xs font-medium text-apple-ink-muted-48"
+                        className="text-xs font-medium text-apple-ink-muted-60"
                       >
                         {formatNewsDate(item.date)}
                       </time>
@@ -197,7 +197,7 @@ export default function HomeBusinessNewsSection({
                       <Building2 className="h-3.5 w-3.5 shrink-0 text-[#0055CC]" aria-hidden="true" />
                       <span className="truncate">{item.sourceLabel}</span>
                     </span>
-                    <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#0055CC] transition-transform group-hover:translate-x-0.5">
+                    <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#0055CC] transition-transform motion-safe:group-hover:translate-x-0.5">
                       <span>자세히 보기</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>

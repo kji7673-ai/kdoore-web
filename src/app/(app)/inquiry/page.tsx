@@ -22,7 +22,13 @@ export default function InquiryPage() {
     if (typeof window === 'undefined') return;
     const target = document.getElementById(sectionId);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const prefersReduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      target.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
   }, []);
 
@@ -39,15 +45,15 @@ export default function InquiryPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] pt-16 pb-16 text-[#1A202C]">
+    <div className="min-h-screen bg-[#F7F9FC] pb-16 text-[#1A202C]">
       {/* Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0A2540] via-[#102E4F] to-[#1A365D] py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0A2540] via-[#102E4F] to-[#1A365D] pt-28 pb-16 text-white sm:pt-32 sm:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,85,204,0.28),transparent_55%)]"
         />
         <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-[#63B3ED]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-[#BFDBFE]">
             <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>K-DOORE CONSULTATION HUB</span>
           </div>
@@ -117,7 +123,7 @@ export default function InquiryPage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex min-h-[40px] items-center rounded-full border border-[#CBD5E0] bg-[#F8F9FA] px-4 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:border-[#0055CC] hover:text-[#0055CC]"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-[#CBD5E0] bg-[#F8F9FA] px-4 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:border-[#0055CC] hover:text-[#0055CC]"
             >
               오시는 길 상세 지도 보기 →
             </Link>
@@ -131,7 +137,7 @@ export default function InquiryPage() {
               </div>
               <a
                 href="tel:02-2668-0311"
-                className="mt-2 block text-base font-bold text-[#0055CC] hover:underline"
+                className="mt-1 inline-flex min-h-[44px] items-center text-base font-bold text-[#0055CC] hover:underline"
               >
                 02-2668-0311
               </a>
@@ -148,7 +154,7 @@ export default function InquiryPage() {
               </div>
               <a
                 href="mailto:kedure@hanmail.net"
-                className="mt-2 block break-all text-base font-bold text-[#0055CC] hover:underline"
+                className="mt-1 inline-flex min-h-[44px] items-center break-all text-base font-bold text-[#0055CC] hover:underline"
               >
                 kedure@hanmail.net
               </a>

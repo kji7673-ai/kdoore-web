@@ -4,13 +4,13 @@ import { ArrowRight, MessageSquareText, Newspaper } from "lucide-react";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "홍보센터 | K-Doore",
+  title: "홍보센터 · 현장 갤러리 | K-Doore",
 };
 
 const galleryItems = [
   { src: "/images/prcenter/gallery_1626228315.jpg", title: "현장 보안 및 출입관리 운영" },
-  { src: "/images/prcenter/gallery_1626228350.jpg", title: "시설물 정기 안전 점검" },
-  { src: "/images/prcenter/gallery_1626228355.jpg", title: "공용 공간 환경미화 현장" },
+  { src: "/images/prcenter/gallery_1626228350.jpg", title: "공용 공간 환경미화 현장" },
+  { src: "/images/prcenter/gallery_1626228355.jpg", title: "시설물 정기 안전 점검" },
   { src: "/images/prcenter/gallery_1626228361.jpg", title: "맞춤형 인력 지원 및 교육" },
   { src: "/images/prcenter/gallery_1626228413.jpg", title: "전문 소독·방역 위생 작업" },
   { src: "/images/prcenter/gallery_1626228418.jpg", title: "저수조 고압 세척 및 수질관리" },
@@ -21,22 +21,34 @@ const galleryItems = [
 
 export default function PRCenterPage() {
   return (
-    <main className="bg-canvas text-ink min-h-screen overflow-x-clip">
+    <div className="bg-canvas text-ink min-h-screen overflow-x-clip">
       {/* Hero Section */}
       <section className={styles.heroSection}>
         <div className="container-wide">
-          <span className="section-badge-dark">PR GALLERY</span>
-          <h1 className={styles.heroTitle}>홍보센터</h1>
+          <span className="section-badge-dark">PR GALLERY · 현장 갤러리</span>
+          <h1 className={styles.heroTitle}>홍보센터 · 현장 갤러리</h1>
           <p className={styles.heroSubtitle}>
             케이두레의 다양한 활동과 건물종합관리 현장을 사진으로 확인하세요.
           </p>
           <div className={styles.heroActions}>
-            <Link href="/news" className={styles.primaryButton}>
+            <Link
+              href="/prcenter"
+              className="btn-pill-primary focus-visible:outline-[#63B3ED]"
+            >
               <Newspaper className="w-4 h-4" aria-hidden="true" />
-              <span>사업 소식 보러가기</span>
+              <span>소식·채용 피드 보기</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-            <Link href="/inquiry" className={styles.secondaryButton}>
+            <Link
+              href="/news"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
+            >
+              <span>사업 소식 보러가기</span>
+            </Link>
+            <Link
+              href="/inquiry"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
+            >
               <MessageSquareText className="w-4 h-4" aria-hidden="true" />
               <span>온라인 상담 문의</span>
             </Link>
@@ -73,11 +85,11 @@ export default function PRCenterPage() {
               </p>
             </div>
             <div className={styles.ctaButtons}>
-              <Link href="/news" className={styles.ctaOutlineBtn}>
-                <span>사업 소식 전체 보기</span>
+              <Link href="/prcenter" className="btn-pill-secondary">
+                <span>소식·채용 피드 보기</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <Link href="/inquiry" className={styles.ctaPrimaryBtn}>
+              <Link href="/inquiry" className="btn-pill-primary">
                 <span>상담·견적 문의</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
@@ -85,6 +97,6 @@ export default function PRCenterPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

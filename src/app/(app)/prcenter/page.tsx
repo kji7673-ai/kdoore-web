@@ -122,31 +122,31 @@ export default async function PRCenterFeedPage() {
   const newsItems = allNewsItems.length > 0 ? allNewsItems : defaultNewsItems;
 
   return (
-    <main className="min-h-screen bg-apple-canvas-parchment pt-16 pb-12">
+    <div className="min-h-screen bg-apple-canvas-parchment">
       {/* Hero Banner */}
-      <div className="bg-[#0A2540] text-white py-24 md:py-28 relative overflow-hidden">
+      <div className="bg-[#0A2540] text-white pt-28 pb-16 md:pt-32 md:pb-20 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-5xl relative z-10 text-center">
-          <span className="section-badge-dark">PR CENTER</span>
+          <span className="section-badge-dark">PR CENTER · 소식·채용</span>
           <h1 className="text-apple-display-lg md:text-apple-hero-display font-bold mb-5">
-            {cmsData?.heroTitle?.trim() || "홍보센터"}
+            {cmsData?.heroTitle?.trim() || "홍보센터 · 소식/채용"}
           </h1>
           <p className="text-apple-lead-airy text-slate-200 max-w-2xl mx-auto whitespace-pre-wrap mb-8">
             {cmsData?.heroSubtitle?.trim() || "케이두레의 새로운 소식과 현장 채용 정보를 알려드립니다."}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
-              href="/news"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-apple-primary hover:bg-apple-primary-focus px-6 py-2.5 text-sm font-semibold text-white transition-colors"
+              href="/pr-center"
+              className="btn-pill-primary focus-visible:outline-[#63B3ED]"
             >
-              <Newspaper className="w-4 h-4" aria-hidden="true" />
-              사업 소식 전체 보기
+              현장 스케치 갤러리 보기
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/pr-center"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-white/12 hover:bg-white/22 border border-white/25 px-6 py-2.5 text-sm font-semibold text-white transition-colors"
+              href="/news"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
             >
-              현장 스케치 갤러리
+              <Newspaper className="w-4 h-4" aria-hidden="true" />
+              사업 소식 전체 보기
             </Link>
           </div>
         </div>
@@ -167,7 +167,7 @@ export default async function PRCenterFeedPage() {
             </div>
             <Link
               href="/news"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-apple-primary hover:text-apple-primary-focus"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-apple-primary hover:text-apple-primary-focus"
             >
               사업소식 상세 검색 <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
@@ -194,7 +194,7 @@ export default async function PRCenterFeedPage() {
                       <h3 className="text-lg sm:text-xl font-bold text-apple-ink group-hover:text-apple-primary transition-colors">
                         {item.title}
                       </h3>
-                      <div className="flex items-center text-apple-ink-muted-48 mt-2 text-sm">
+                      <div className="flex items-center text-apple-ink-muted-60 mt-2 text-sm">
                         <CalendarDays className="w-4 h-4 mr-1.5" aria-hidden="true" />
                         <time dateTime={item.isoDate}>{item.date}</time>
                       </div>
@@ -203,14 +203,14 @@ export default async function PRCenterFeedPage() {
                   {item.type === "뉴스" ? (
                     <Link
                       href={`/news/${encodeURIComponent(item.id)}`}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-apple-primary hover:text-apple-primary-focus whitespace-nowrap self-start md:self-center shrink-0"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-apple-primary hover:text-apple-primary-focus whitespace-nowrap self-start md:self-center shrink-0"
                     >
                       자세히 보기 <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   ) : (
                     <Link
                       href="/inquiry"
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800 whitespace-nowrap self-start md:self-center shrink-0"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800 whitespace-nowrap self-start md:self-center shrink-0"
                     >
                       채용 문의하기 <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
@@ -231,14 +231,14 @@ export default async function PRCenterFeedPage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/inquiry#consult-chat"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/12 hover:bg-white/22 border border-white/25 px-5 py-2 text-sm font-semibold text-white transition-colors"
+                className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
               >
                 <MessageSquareText className="w-4 h-4" aria-hidden="true" />
                 채팅 안내
               </Link>
               <Link
                 href="/inquiry"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-apple-primary hover:bg-apple-primary-focus px-6 py-2 text-sm font-semibold text-white transition-colors"
+                className="btn-pill-primary focus-visible:outline-[#63B3ED]"
               >
                 상담 문의하기
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -247,6 +247,6 @@ export default async function PRCenterFeedPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

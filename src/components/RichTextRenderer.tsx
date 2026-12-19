@@ -39,20 +39,22 @@ const NodeRenderer = ({ node }: { node: LexicalNode }) => {
       if (!children || children.length === 0) return <br />;
       return <p className="mb-4 text-gray-700 leading-relaxed">{children}</p>;
     case 'heading': {
-      const Tag = (node.tag as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') || 'h2';
-      const classes = {
-        h1: 'text-3xl font-bold mb-6 mt-8 text-gray-900',
-        h2: 'text-2xl font-bold mb-4 mt-6 text-gray-900',
-        h3: 'text-xl font-bold mb-4 mt-6 text-gray-900',
-        h4: 'text-lg font-bold mb-2 mt-4 text-gray-900',
-        h5: 'text-base font-bold mb-2 mt-4 text-gray-900',
-        h6: 'text-sm font-bold mb-2 mt-4 text-gray-900',
+      const rawTag = (node.tag as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') || 'h2';
+      // Map Lexical h1 to h2 so pages retain a single top-level <h1>
+      const Tag: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' = rawTag === 'h1' ? 'h2' : rawTag;
+      const classes: Record<'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6', string> = {
+        h1: 'text-2xl font-bold mb-5 mt-8 text-apple-ink',
+        h2: 'text-2xl font-bold mb-4 mt-6 text-apple-ink',
+        h3: 'text-xl font-bold mb-4 mt-6 text-apple-ink',
+        h4: 'text-lg font-bold mb-2 mt-4 text-apple-ink',
+        h5: 'text-base font-bold mb-2 mt-4 text-apple-ink',
+        h6: 'text-sm font-bold mb-2 mt-4 text-apple-ink',
       };
       return <Tag className={classes[Tag] || classes.h2}>{children}</Tag>;
     }
     case 'quote':
       return (
-        <blockquote className="border-l-4 border-blue-500 pl-4 py-2 italic my-6 text-gray-600 bg-gray-50">
+        <blockquote className="border-l-4 border-[#0055CC] pl-4 py-2 italic my-6 text-apple-ink-muted-80 bg-gray-50">
           {children}
         </blockquote>
       );
@@ -67,11 +69,12 @@ const NodeRenderer = ({ node }: { node: LexicalNode }) => {
       return (
         <a
           href={node.fields?.url}
-          className="text-blue-600 hover:underline"
+          className="text-[#0055CC] hover:underline"
           target={node.fields?.newTab ? '_blank' : undefined}
           rel={node.fields?.newTab ? 'noopener noreferrer' : undefined}
         >
           {children}
+          {node.fields?.newTab && <span className="sr-only"> (새 창 열림)</span>}
         </a>
       );
     default:

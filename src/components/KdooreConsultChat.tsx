@@ -100,7 +100,13 @@ export default function KdooreConsultChat({
 
   useEffect(() => {
     if (turns.length > 0) {
-      threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      threadEndRef.current?.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
     }
   }, [turns.length]);
 
@@ -240,7 +246,7 @@ export default function KdooreConsultChat({
             <button
               type="button"
               onClick={handleResetChat}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#CBD5E0] bg-white px-3 py-1 text-xs font-semibold text-[#4A5568] transition-colors hover:border-[#0055CC] hover:text-[#0055CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[#CBD5E0] bg-white px-3.5 py-2 text-xs font-semibold text-[#4A5568] transition-colors hover:border-[#0055CC] hover:text-[#0055CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               대화 초기화
@@ -284,7 +290,7 @@ export default function KdooreConsultChat({
               type="button"
               disabled={submitting}
               onClick={() => void handleQuickPromptClick(prompt)}
-              className="min-h-[40px] cursor-pointer rounded-full border border-[#CBD5E0] bg-white px-3.5 py-1.5 text-left text-xs font-medium text-[#0A2540] transition-colors hover:border-[#0055CC] hover:bg-[#0055CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] disabled:cursor-not-allowed disabled:opacity-50 sm:text-[13px]"
+              className="min-h-[44px] cursor-pointer rounded-full border border-[#CBD5E0] bg-white px-4 py-2 text-left text-xs font-medium text-[#0A2540] transition-colors hover:border-[#0055CC] hover:bg-[#0055CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] disabled:cursor-not-allowed disabled:opacity-50 sm:text-[13px]"
             >
               {prompt}
             </button>
@@ -362,7 +368,7 @@ export default function KdooreConsultChat({
                               <Link
                                 key={`${turn.id}-${c.id}`}
                                 href={c.href}
-                                className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#0055CC]/20 bg-[#F8F9FA] px-2.5 py-1 text-xs font-medium text-[#0055CC] transition-colors hover:border-[#0055CC] hover:bg-[#0055CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
+                                className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#0055CC]/20 bg-[#F8F9FA] px-3 py-2 text-xs font-medium text-[#0055CC] transition-colors hover:border-[#0055CC] hover:bg-[#0055CC] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
                               >
                                 <span>{c.title}</span>
                                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -376,7 +382,7 @@ export default function KdooreConsultChat({
                     <button
                       type="button"
                       onClick={() => onHandoffToInquiry(turn.suggestedInquiry)}
-                      className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#0055CC] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#003D99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
+                      className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#0055CC] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#003D99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>이 내용으로 상담 접수 이어가기</span>
@@ -433,7 +439,7 @@ export default function KdooreConsultChat({
           aria-invalid={fieldInvalid || isOverLimit ? 'true' : 'false'}
           aria-describedby={chatError ? `${counterId} ${errorId}` : counterId}
           placeholder="예: 건물종합관리(FM) 견적은 어떻게 진행되나요? / 사회적기업 우선구매 증빙 절차가 궁금합니다."
-          className={`mt-2 w-full min-w-0 rounded-xl border bg-white px-4 py-3 text-base text-[#1A202C] placeholder:text-[#718096] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] ${
+          className={`mt-2 w-full min-w-0 rounded-xl border bg-white px-4 py-3 text-base text-[#1A202C] placeholder:text-apple-ink-muted-60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] ${
             fieldInvalid || isOverLimit
               ? 'border-red-500 focus:border-red-600'
               : 'border-[#CBD5E0] focus:border-[#0055CC]'

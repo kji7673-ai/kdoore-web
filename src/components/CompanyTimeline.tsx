@@ -49,14 +49,14 @@ export default function CompanyTimeline() {
             <div key={index} className={`flex w-full ${isLeft ? 'md:justify-start' : 'md:justify-end'} justify-start relative group`}>
               
               {/* Timeline Dot (Desktop: Center, Mobile: Left) */}
-              <div className="absolute md:left-1/2 left-8 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-white border-[3px] border-apple-primary/40 shadow-sm z-20 group-hover:border-apple-primary group-hover:scale-125 transition-all duration-300" />
+              <div className="absolute md:left-1/2 left-8 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-white border-[3px] border-apple-primary/40 shadow-sm z-20 group-hover:border-apple-primary motion-safe:group-hover:scale-125 transition-all duration-300" />
               
               {/* Content Card */}
               <div className={`w-[calc(100%-4rem)] md:w-[calc(50%-4rem)] ml-16 md:ml-0 ${isLeft ? 'md:mr-auto md:pr-16' : 'md:ml-auto md:pl-16'} flex ${isLeft ? 'md:justify-end' : 'md:justify-start'}`}>
                 
                 <div className="bg-white/80 backdrop-blur-xl p-8 rounded-apple-lg shadow-[0_8px_30px_rgba(0,0,0,0.03)] border border-apple-hairline transition-all duration-500 w-full max-w-[480px]">
-                  <div className="text-2xl font-bold text-apple-primary tracking-tight mb-2 font-[number:600]">{item.date}</div>
-                  <h4 className="text-[19px] font-bold text-apple-ink mb-2 tracking-tight leading-snug">{item.title}</h4>
+                  <div className="text-2xl font-bold tabular-nums text-apple-primary tracking-tight mb-2">{item.date}</div>
+                  <h3 className="text-[19px] font-bold text-apple-ink mb-2 tracking-tight leading-snug">{item.title}</h3>
                   <p className="text-[15px] text-apple-ink-muted-80 leading-relaxed">
                     {item.desc}
                   </p>

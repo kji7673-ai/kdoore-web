@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Menu, X, Phone, ChevronRight } from "lucide-react";
 import Logo from "@/components/Logo";
 
@@ -20,6 +20,7 @@ export default function TopNavBar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const drawerRef = useRef<HTMLDialogElement>(null);
 
   const closeMenu = useCallback(() => {
     setMobileMenuOpen(false);
@@ -37,23 +38,28 @@ export default function TopNavBar() {
   }, [pathname, closeMenu]);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeMenu();
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const handleDesktopResize = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMobileMenuOpen(false);
       }
     };
+    mq.addEventListener("change", handleDesktopResize);
+    return () => mq.removeEventListener("change", handleDesktopResize);
+  }, []);
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
+  useEffect(() => {
+    const dialog = drawerRef.current;
+    if (!dialog) return;
 
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [mobileMenuOpen, closeMenu]);
+    if (mobileMenuOpen) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [mobileMenuOpen]);
 
   const isLight = scrolled || mobileMenuOpen || pathname !== "/";
 
@@ -69,38 +75,18 @@ export default function TopNavBar() {
     <header>
       <nav
         aria-label="주요 메뉴"
-        className={isLight ? "nav-frosted-light" : "nav-frosted"}
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          width: "100%",
-          zIndex: 50,
-          transition: "background-color 0.25s ease, border-color 0.25s ease",
-          height: "64px",
-        }}
+        className={`fixed top-0 left-0 right-0 w-full z-50 h-16 transition-colors duration-200 ${
+          isLight ? "nav-frosted-light" : "nav-frosted"
+        }`}
       >
-        <div
-          className="container-wide"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            height: "100%",
-            gap: "12px",
-          }}
-        >
+        <div className="container-wide flex justify-between items-center h-full gap-3">
           {/* Brand */}
           <Link
             href="/"
             aria-label="케이두레 홈으로 이동"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              flexShrink: 0,
-              textDecoration: "none",
-            }}
+            className={`inline-flex min-h-[44px] items-center shrink-0 no-underline rounded-lg ${
+              !isLight ? "focus-visible:outline-[#63B3ED]" : ""
+            }`}
           >
             <Logo isLight={isLight} className="h-9 w-auto" />
           </Link>
@@ -114,21 +100,23 @@ export default function TopNavBar() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative whitespace-nowrap px-3 py-2 rounded-lg text-[14px] transition-colors ${
+                  className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap px-3 py-2 rounded-lg text-[14px] transition-colors ${
+                    !isLight ? "focus-visible:outline-[#63B3ED]" : ""
+                  } ${
                     active
                       ? isLight
                         ? "font-semibold text-[#003087] bg-[#eef3fc]"
                         : "font-semibold text-white bg-white/15"
                       : isLight
                         ? "font-medium text-[#334155] hover:text-[#003087] hover:bg-[#eef3fc]/70"
-                        : "font-medium text-white/85 hover:text-white hover:bg-white/10"
+                        : "font-medium text-white/90 hover:text-white hover:bg-white/10"
                   }`}
                 >
                   {link.label}
                   {active && (
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3 bottom-1 h-[2px] rounded-full ${
+                      className={`absolute inset-x-3 bottom-1.5 h-[2px] rounded-full ${
                         isLight ? "bg-[#0055cc]" : "bg-[#63B3ED]"
                       }`}
                     />
@@ -142,10 +130,10 @@ export default function TopNavBar() {
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <a
               href="tel:02-2668-0311"
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-lg text-[13px] font-semibold border transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-lg text-[13px] font-semibold border transition-colors ${
                 isLight
                   ? "border-[#003087]/30 text-[#003087] hover:bg-[#eef3fc]"
-                  : "border-white/30 text-white hover:bg-white/10"
+                  : "border-white/30 text-white hover:bg-white/10 focus-visible:outline-[#63B3ED]"
               }`}
             >
               <Phone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -154,8 +142,9 @@ export default function TopNavBar() {
             <Link
               href="/inquiry"
               aria-current={pathname === "/inquiry" ? "page" : undefined}
-              className="btn-primary whitespace-nowrap"
-              style={{ padding: "9px 18px", fontSize: "13px" }}
+              className={`btn-primary whitespace-nowrap min-h-[44px] px-[18px] py-2 text-[13px] ${
+                !isLight ? "focus-visible:outline-[#63B3ED]" : ""
+              }`}
             >
               상담 문의
             </Link>
@@ -165,17 +154,19 @@ export default function TopNavBar() {
           <div className="flex lg:hidden items-center gap-2">
             <Link
               href="/inquiry"
-              className="btn-primary whitespace-nowrap"
-              style={{ padding: "7px 14px", fontSize: "12px" }}
+              aria-current={pathname === "/inquiry" ? "page" : undefined}
+              className={`btn-primary whitespace-nowrap min-h-[44px] px-4 py-2 text-[13px] ${
+                !isLight ? "focus-visible:outline-[#63B3ED]" : ""
+              }`}
             >
               상담 문의
             </Link>
             <button
               type="button"
-              className={`inline-flex items-center justify-center w-11 h-11 rounded-lg transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg transition-colors cursor-pointer ${
                 isLight
                   ? "text-[#003087] hover:bg-[#eef3fc]"
-                  : "text-white hover:bg-white/10"
+                  : "text-white hover:bg-white/10 focus-visible:outline-[#63B3ED]"
               }`}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
@@ -192,73 +183,110 @@ export default function TopNavBar() {
         </div>
       </nav>
 
-      {/* Mobile & Tablet Drawer */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-40 lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="모바일 내비게이션"
-        >
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 bg-black/45 backdrop-blur-xs"
-            onClick={closeMenu}
-            aria-hidden="true"
-          />
+      {/* Mobile & Tablet Native Modal Drawer (< lg) */}
+      <dialog
+        ref={drawerRef}
+        id="mobile-nav-drawer"
+        aria-label="모바일 내비게이션"
+        data-lenis-prevent
+        onCancel={() => setMobileMenuOpen(false)}
+        onClose={() => setMobileMenuOpen(false)}
+        onClick={(event) => {
+          if (event.target === drawerRef.current) {
+            closeMenu();
+          }
+        }}
+        className="fixed inset-y-0 right-0 ml-auto mr-0 my-0 h-dvh max-h-none w-full max-w-sm border-0 p-0 bg-white shadow-2xl backdrop:bg-black/45 backdrop:backdrop-blur-xs lg:hidden"
+      >
+        <div className="flex h-full flex-col overflow-y-auto bg-white">
+          {/* Drawer Header */}
+          <div className="flex items-center justify-between border-b border-slate-200 px-6 py-3 shrink-0">
+            <Link
+              href="/"
+              onClick={closeMenu}
+              aria-label="케이두레 홈으로 이동"
+              className="inline-flex min-h-[44px] items-center no-underline rounded-lg"
+            >
+              <Logo isLight={true} className="h-8 w-auto" />
+            </Link>
+            <button
+              type="button"
+              onClick={closeMenu}
+              aria-label="메뉴 닫기"
+              className="inline-flex min-w-[44px] min-h-[44px] w-11 h-11 items-center justify-center rounded-lg text-[#003087] hover:bg-[#eef3fc] transition-colors cursor-pointer"
+            >
+              <X className="w-6 h-6" aria-hidden="true" />
+            </button>
+          </div>
 
-          {/* Drawer Panel */}
-          <div
-            id="mobile-nav-drawer"
-            className="fixed top-[64px] right-0 bottom-0 w-full max-w-sm bg-white shadow-2xl border-l border-slate-200 flex flex-col overflow-y-auto"
-          >
-            <div className="px-6 py-4 flex-1">
-              <ul className="divide-y divide-slate-100">
-                {navLinks.map((link) => {
-                  const active = isLinkActive(link);
-                  return (
-                    <li key={link.href}>
+          {/* Drawer Navigation */}
+          <div className="px-6 py-4 flex-1">
+            <ul className="divide-y divide-slate-100 list-none p-0 m-0">
+              {navLinks.map((link) => {
+                const active = isLinkActive(link);
+                return (
+                  <li key={link.href} className="py-1">
+                    <Link
+                      href={link.href}
+                      onClick={closeMenu}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex min-h-[44px] items-center justify-between py-3 px-2.5 text-[17px] rounded-lg transition-colors ${
+                        active
+                          ? "font-bold text-[#003087] bg-[#eef3fc]"
+                          : "font-semibold text-[#1D1D1F] hover:bg-slate-50"
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronRight
+                        className={`w-5 h-5 ${active ? "text-[#0055cc]" : "text-slate-500"}`}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                    {link.href === "/services" && (
                       <Link
-                        href={link.href}
+                        href="/business"
                         onClick={closeMenu}
-                        aria-current={active ? "page" : undefined}
-                        className={`flex items-center justify-between py-4 px-2 text-[17px] rounded-lg transition-colors ${
-                          active
+                        aria-current={pathname === "/business" ? "page" : undefined}
+                        className={`mt-1 flex min-h-[44px] items-center justify-between pl-6 pr-2.5 py-2.5 text-[14px] rounded-lg transition-colors ${
+                          pathname === "/business"
                             ? "font-bold text-[#003087] bg-[#eef3fc]"
-                            : "font-semibold text-[#0d1117] hover:bg-slate-50"
+                            : "font-medium text-[#4A5568] hover:text-[#003087] hover:bg-slate-50"
                         }`}
                       >
-                        <span>{link.label}</span>
+                        <span>9대 사업분야 한눈에 보기</span>
                         <ChevronRight
-                          className={`w-5 h-5 ${active ? "text-[#0055cc]" : "text-slate-400"}`}
+                          className={`w-4 h-4 ${
+                            pathname === "/business" ? "text-[#0055cc]" : "text-slate-500"
+                          }`}
                           aria-hidden="true"
                         />
                       </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col gap-3">
-                <a
-                  href="tel:02-2668-0311"
-                  className="btn-secondary w-full justify-center"
-                >
-                  <Phone className="w-4 h-4" aria-hidden="true" />
-                  02-2668-0311 전화 상담
-                </a>
-                <Link
-                  href="/inquiry"
-                  onClick={closeMenu}
-                  className="btn-primary w-full justify-center"
-                >
-                  온라인 상담·견적 문의
-                </Link>
-              </div>
+            <div className="mt-6 pt-4 border-t border-slate-200 flex flex-col gap-3">
+              <a
+                href="tel:02-2668-0311"
+                className="btn-pill-secondary w-full justify-center"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                02-2668-0311 전화 상담
+              </a>
+              <Link
+                href="/inquiry"
+                onClick={closeMenu}
+                aria-current={pathname === "/inquiry" ? "page" : undefined}
+                className="btn-pill-primary w-full justify-center"
+              >
+                온라인 상담·견적 문의
+              </Link>
             </div>
           </div>
         </div>
-      )}
+      </dialog>
     </header>
   );
 }

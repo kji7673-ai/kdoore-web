@@ -316,9 +316,9 @@ export default async function ServicesPage() {
   const ctaLink = normalizeCtaLink(cmsData?.ctaButtonLink);
 
   return (
-    <main className="min-h-screen bg-apple-canvas-parchment pt-16 pb-12">
+    <div className="min-h-screen bg-apple-canvas-parchment">
       {/* 1. 헤더 */}
-      <div className="bg-apple-surface-tile-1 text-white py-24 md:py-28 relative overflow-hidden">
+      <div className="bg-apple-surface-tile-1 text-white pt-28 pb-16 md:pt-32 md:pb-20 relative overflow-hidden">
         <div className="absolute inset-0 z-0 bg-apple-surface-tile-1">
           <Image
             src={resolveLocalImageUrl(cmsData?.heroBgImage, "/images/legacy/main_banner_3.jpg")}
@@ -338,6 +338,15 @@ export default async function ServicesPage() {
             {cmsData?.heroSubtitle?.trim() ||
               "전문적이고 체계적인 케이두레만의 맞춤형 종합 관리 솔루션.\n세부 과업 지시서와 업무 범위를 확인하세요."}
           </p>
+          <div className="mt-8 flex justify-center">
+            <Link
+              href="/business"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
+            >
+              <span>9대 사업분야 한눈에 보기</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -363,7 +372,7 @@ export default async function ServicesPage() {
                         src={imageSrc}
                         alt={svc.title || `서비스 이미지 ${index + 1}`}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-700"
                         unoptimized
                       />
                       <div className="absolute inset-0 bg-apple-surface-tile-1/5 group-hover:bg-transparent transition-colors duration-500" />
@@ -393,9 +402,12 @@ export default async function ServicesPage() {
                             className="group bg-white rounded-apple-md border border-apple-hairline shadow-sm overflow-hidden"
                             open={i === 0}
                           >
-                            <summary className="cursor-pointer font-semibold text-apple-ink p-5 bg-apple-surface-pearl hover:bg-white transition-colors flex justify-between items-center list-none [&::-webkit-details-marker]:hidden">
+                            <summary className="cursor-pointer font-semibold text-apple-ink p-5 bg-apple-surface-pearl hover:bg-white transition-colors flex justify-between items-center list-none [&::-webkit-details-marker]:hidden min-h-[44px]">
                               <span>{scope.title}</span>
-                              <span className="text-apple-primary font-light text-2xl group-open:rotate-45 transition-transform duration-300">
+                              <span
+                                aria-hidden="true"
+                                className="text-apple-primary font-light text-2xl group-open:rotate-45 motion-safe:transition-transform duration-300"
+                              >
                                 +
                               </span>
                             </summary>
@@ -435,14 +447,14 @@ export default async function ServicesPage() {
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <Link
               href={ctaLink}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-apple-primary hover:bg-apple-primary-focus text-white px-8 py-3.5 rounded-full text-[16px] font-semibold transition-colors shadow-lg"
+              className="btn-pill-primary focus-visible:outline-[#63B3ED]"
             >
               <span>{cmsData?.ctaButtonText?.trim() || "현장 방문 상담 요청하기"}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="/inquiry#consult-chat"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-white/12 hover:bg-white/22 border border-white/25 text-white px-7 py-3.5 rounded-full text-[16px] font-semibold transition-colors"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
             >
               <MessageSquareText className="w-4 h-4" aria-hidden="true" />
               <span>채팅방 빠른 상담 안내</span>
@@ -450,6 +462,6 @@ export default async function ServicesPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

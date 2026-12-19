@@ -10,13 +10,15 @@ export default function Logo({ className = '', isLight = true }: LogoProps) {
   const green = "#0f6a37";
   const orange = "#f48c26";
   const textColor = isLight ? "#1d1d1f" : "#ffffff";
-  const subTextColor = orange;
+  const subTextColor = isLight ? "#92400E" : "#FDBA74";
 
   return (
-    <svg 
-      className={className} 
-      viewBox="0 0 500 120" 
-      fill="none" 
+    <svg
+      role="img"
+      aria-label="케이두레 K-DooRe"
+      className={className}
+      viewBox="0 0 500 120"
+      fill="none"
       xmlns="http://www.w3.org/2000/svg"
       style={{ minWidth: '160px', height: 'auto' }}
     >

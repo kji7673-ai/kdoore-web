@@ -57,7 +57,7 @@ const businessAreas = [
 
 export default function BusinessPage() {
   return (
-    <main className="bg-canvas text-ink overflow-x-clip">
+    <div className="bg-canvas text-ink overflow-x-clip">
       {/* Hero Section */}
       <section className={`${styles.heroSection} bg-surface-tile-2 text-on-dark`}>
         <div className={styles.heroBackground}>
@@ -77,6 +77,15 @@ export default function BusinessPage() {
           <p className={`${styles.heroSubtitle} text-body-muted`}>
             전문적인 서비스로 건물의 가치와 운영 안전성을 높입니다
           </p>
+          <div className="mt-8 flex justify-center">
+            <Link
+              href="/services"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
+            >
+              <span>세부 과업지시서(6대 핵심 분야) 보기</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -111,8 +120,8 @@ export default function BusinessPage() {
           </div>
 
           <div className={styles.detailActionRow}>
-            <Link href="/services" className={styles.buttonOutline}>
-              <span>과업 지시서·세부 업무 범위 보기</span>
+            <Link href="/services" className="btn-pill-secondary">
+              <span>세부 과업지시서(6대 핵심 분야) 보기</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
@@ -135,22 +144,23 @@ export default function BusinessPage() {
               href="http://www.dooremall.kr"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.button}
+              className="btn-pill-primary"
             >
               <span>두레몰 방문하기</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <span className="sr-only"> (새 창 열림)</span>
             </a>
-            <Link href="/inquiry" className={styles.buttonNavy}>
+            <Link href="/inquiry" className="btn-pill-navy">
               <span>상담 요청하기</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-            <Link href="/inquiry#consult-chat" className={styles.buttonOutline}>
+            <Link href="/inquiry#consult-chat" className="btn-pill-secondary">
               <MessageSquareText className="w-4 h-4" aria-hidden="true" />
               <span>채팅방 빠른 안내</span>
             </Link>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

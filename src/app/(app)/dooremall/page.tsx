@@ -132,9 +132,9 @@ export default async function DooremallPage() {
   const dooremallUrl = cmsData?.linkUrl?.trim() || "http://www.dooremall.kr";
 
   return (
-    <main className="bg-apple-canvas-parchment text-apple-ink min-h-screen pt-16 pb-12">
+    <div className="bg-apple-canvas-parchment text-apple-ink min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-apple-surface-tile-1 text-white py-24 md:py-28 overflow-hidden border-b border-apple-divider-soft">
+      <section className="relative bg-apple-surface-tile-1 text-white pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden border-b border-apple-divider-soft">
         <div className="absolute inset-0 z-0">
           <Image
             src={resolveLocalImage(cmsData?.heroBgImage, "/images/legacy/main_banner_2.jpg")}
@@ -146,8 +146,11 @@ export default async function DooremallPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-apple-surface-tile-1 via-apple-surface-tile-1/85 to-transparent" />
         </div>
         <div className="container mx-auto px-6 max-w-4xl relative z-10 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-apple-primary text-white mb-7 shadow-[0_0_40px_rgba(41,151,255,0.4)]">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-apple-primary text-white mb-6 shadow-[0_0_40px_rgba(41,151,255,0.4)]">
             <ShoppingBag className="w-10 h-10" aria-hidden="true" />
+          </div>
+          <div>
+            <span className="section-badge-dark">DOOREMALL B2B</span>
           </div>
           <h1 className="text-apple-display-lg md:text-apple-hero-display font-bold mb-6 tracking-tight">
             {cmsData?.heroTitle?.trim() || "두레몰"}
@@ -162,14 +165,15 @@ export default async function DooremallPage() {
               href={dooremallUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 bg-apple-primary hover:bg-apple-primary-focus text-white px-8 py-3.5 rounded-full text-[16px] font-semibold transition-all shadow-lg"
+              className="btn-pill-primary focus-visible:outline-[#63B3ED] shadow-lg"
             >
               {cmsData?.linkText?.trim() || "두레몰 공식 홈페이지 가기"}
               <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
+              <span className="sr-only"> (새 창 열림)</span>
             </a>
             <Link
               href="/inquiry"
-              className="inline-flex min-h-[48px] items-center gap-2 bg-white/12 hover:bg-white/22 border border-white/25 text-white px-7 py-3.5 rounded-full text-[16px] font-semibold transition-colors"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
             >
               대량 납품·우선구매 견적 문의
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -228,9 +232,10 @@ export default async function DooremallPage() {
               href={dooremallUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center text-apple-primary hover:text-apple-primary-focus font-semibold shrink-0"
+              className="hidden md:inline-flex min-h-[44px] items-center text-apple-primary hover:text-apple-primary-focus font-semibold shrink-0"
             >
               전체 상품 보기 <ArrowRight className="w-4 h-4 ml-1" aria-hidden="true" />
+              <span className="sr-only"> (새 창 열림)</span>
             </a>
           </div>
 
@@ -245,7 +250,7 @@ export default async function DooremallPage() {
                       src={imgSrc}
                       alt={product.title || `두레몰 취급 품목 ${idx + 1}`}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-500"
                       unoptimized
                     />
                   </div>
@@ -261,9 +266,10 @@ export default async function DooremallPage() {
               href={dooremallUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-apple-primary font-semibold px-6 py-3 rounded-full border border-apple-primary bg-white"
+              className="inline-flex min-h-[44px] items-center text-apple-primary font-semibold px-6 py-2.5 rounded-full border border-apple-primary bg-white"
             >
               전체 상품 보기 <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+              <span className="sr-only"> (새 창 열림)</span>
             </a>
           </div>
         </div>
@@ -285,14 +291,14 @@ export default async function DooremallPage() {
             <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
               <Link
                 href="/inquiry#consult-chat"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-white/12 hover:bg-white/22 border border-white/25 px-6 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
               >
                 <MessageSquareText className="w-4 h-4" aria-hidden="true" />
                 채팅방 안내
               </Link>
               <Link
                 href="/inquiry"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-apple-primary hover:bg-apple-primary-focus px-6 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="btn-pill-primary focus-visible:outline-[#63B3ED]"
               >
                 B2B 납품 상담 요청
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -301,6 +307,6 @@ export default async function DooremallPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

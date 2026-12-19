@@ -112,9 +112,9 @@ export default async function AboutPage() {
       : defaultCertifications;
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-16 pb-12">
+    <div className="min-h-screen bg-white">
       {/* 1. 히어로 배너 */}
-      <div className="bg-apple-surface-tile-1 text-white py-24 md:py-28 relative overflow-hidden">
+      <div className="bg-apple-surface-tile-1 text-white pt-28 pb-16 md:pt-32 md:pb-20 relative overflow-hidden">
         <div className="absolute inset-0 z-0 bg-apple-surface-tile-1">
           <Image
             src={normalizeHeroImage(cmsData?.heroBgImage)}
@@ -183,7 +183,7 @@ export default async function AboutPage() {
                     <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-4 shrink-0">
                       <Phone className="w-5 h-5 text-green-700" aria-hidden="true" />
                     </div>
-                    <a href={`tel:${phone}`} className="text-gray-900 font-semibold hover:text-apple-primary">
+                    <a href={`tel:${phone}`} className="inline-flex min-h-[44px] items-center text-gray-900 font-semibold hover:text-apple-primary">
                       {phone}
                     </a>
                   </div>
@@ -191,7 +191,7 @@ export default async function AboutPage() {
                     <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4 shrink-0">
                       <Mail className="w-5 h-5 text-purple-700" aria-hidden="true" />
                     </div>
-                    <a href={`mailto:${email}`} className="text-gray-900 font-medium hover:text-apple-primary">
+                    <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center text-gray-900 font-medium hover:text-apple-primary">
                       {email}
                     </a>
                   </div>
@@ -209,19 +209,21 @@ export default async function AboutPage() {
                   href="https://map.kakao.com/link/search/서울특별시 강서구 강서로 468"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-sm font-semibold text-gray-800 hover:border-apple-primary hover:text-apple-primary transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-sm font-semibold text-gray-800 hover:border-apple-primary hover:text-apple-primary transition-colors"
                 >
                   카카오맵에서 보기
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                  <span className="sr-only"> (새 창 열림)</span>
                 </a>
                 <a
                   href="https://map.naver.com/p/search/서울특별시 강서구 강서로 468"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-sm font-semibold text-gray-800 hover:border-apple-primary hover:text-apple-primary transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-sm font-semibold text-gray-800 hover:border-apple-primary hover:text-apple-primary transition-colors"
                 >
                   네이버 지도 보기
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                  <span className="sr-only"> (새 창 열림)</span>
                 </a>
               </div>
             </div>
@@ -252,14 +254,14 @@ export default async function AboutPage() {
             <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
               <Link
                 href="/inquiry#consult-chat"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 px-6 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
               >
                 <MessageSquareText className="w-4 h-4" aria-hidden="true" />
                 채팅방 안내
               </Link>
               <Link
                 href="/inquiry"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-apple-primary hover:bg-apple-primary-focus px-6 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="btn-pill-primary focus-visible:outline-[#63B3ED]"
               >
                 온라인 상담 및 채팅 안내
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -268,6 +270,6 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

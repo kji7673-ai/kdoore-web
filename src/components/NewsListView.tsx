@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Building2,
@@ -117,6 +117,50 @@ export default function NewsListView({
     NewsCategory | '전체'
   >(initialCategory);
   const [query, setQuery] = useState(initialQuery);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (selectedCategory !== '전체') {
+      params.set('category', selectedCategory);
+    } else {
+      params.delete('category');
+    }
+    const trimmedQuery = query.trim();
+    if (trimmedQuery) {
+      params.set('q', trimmedQuery);
+    } else {
+      params.delete('q');
+    }
+    const nextSearch = params.toString();
+    const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [selectedCategory, query]);
+
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowRight') {
+      nextIndex = (index + 1) % CATEGORIES.length;
+    } else if (e.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + CATEGORIES.length) % CATEGORIES.length;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = CATEGORIES.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setSelectedCategory(CATEGORIES[nextIndex]);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   const counts = useMemo(() => getNewsCategoryCounts(items), [items]);
 
@@ -157,19 +201,19 @@ export default function NewsListView({
   };
 
   return (
-    <main className="min-h-screen bg-apple-canvas pt-16">
+    <div className="min-h-screen bg-apple-canvas">
       {/* Dark Navy Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0A2540] via-[#102E4F] to-[#1A365D] py-16 text-white md:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0A2540] via-[#102E4F] to-[#1A365D] pt-28 pb-16 text-white md:pt-32 md:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#0055CC]/25 blur-3xl"
         />
-        <div className="container-wide relative z-10">
+        <div className="container-wide relative z-10 text-center">
           <span className="section-badge-dark mb-4">K-DOORE BUSINESS NEWS</span>
           <h1 className="text-apple-display-lg md:text-apple-hero-display font-bold tracking-tight text-white">
             케이두레 사업 소식
           </h1>
-          <p className="mt-4 max-w-2xl text-apple-lead text-[#CBD5E1]">
+          <p className="mx-auto mt-4 max-w-2xl text-apple-lead text-[#CBD5E1]">
             건물종합관리, 시설유지관리(FM), 안전보건관리계획, 경비보안·위생방역 운영 사례와
             장애인표준사업장·사회적기업 정부지원 소식을 한곳에서 확인하세요.
           </p>
@@ -199,7 +243,7 @@ export default function NewsListView({
 
             <Link
               href="/inquiry"
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full bg-[#0055CC] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#003D99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#0055CC] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#003D99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
             >
               <span>맞춤 상담 요청</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -213,16 +257,21 @@ export default function NewsListView({
               aria-label="사업 소식 카테고리 필터"
               className="flex flex-wrap items-center gap-2"
             >
-              {CATEGORIES.map((category) => {
+              {CATEGORIES.map((category, index) => {
                 const isSelected = selectedCategory === category;
                 return (
                   <button
                     key={category}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    tabIndex={isSelected ? 0 : -1}
                     onClick={() => setSelectedCategory(category)}
-                    className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] sm:text-sm ${
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] sm:text-sm ${
                       isSelected
                         ? 'bg-[#0A2540] text-white'
                         : 'border border-apple-divider-soft bg-apple-surface-pearl text-apple-ink-muted-80 hover:border-[#0055CC] hover:text-[#0055CC]'
@@ -233,7 +282,7 @@ export default function NewsListView({
                       className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                         isSelected
                           ? 'bg-white/20 text-white'
-                          : 'bg-white text-apple-ink-muted-48'
+                          : 'bg-white text-apple-ink-muted-60'
                       }`}
                     >
                       {counts[category]}
@@ -249,7 +298,7 @@ export default function NewsListView({
               </label>
               <div className="relative min-w-0 flex-1">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-apple-ink-muted-48"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-apple-ink-muted-60"
                   aria-hidden="true"
                 />
                 <input
@@ -258,14 +307,14 @@ export default function NewsListView({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="제목 · 키워드(FM, 방역, 부담금 등) 검색"
-                  className="min-h-[42px] w-full min-w-0 rounded-full border border-apple-hairline bg-apple-surface-pearl py-2 pr-4 pl-10 text-sm text-apple-ink placeholder:text-apple-ink-muted-48 focus:border-[#0055CC] focus:bg-white focus:outline-none"
+                  className="min-h-[44px] w-full min-w-0 rounded-full border border-apple-hairline bg-apple-surface-pearl py-2 pr-4 pl-10 text-sm text-apple-ink placeholder:text-apple-ink-muted-60 focus:border-[#0055CC] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
                 />
               </div>
               {hasActiveFilter && (
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-1 rounded-full border border-apple-hairline bg-white px-3.5 text-xs font-semibold text-apple-ink-muted-80 transition-colors hover:border-[#0055CC] hover:text-[#0055CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
+                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1 rounded-full border border-apple-hairline bg-white px-3.5 text-xs font-semibold text-apple-ink-muted-80 transition-colors hover:border-[#0055CC] hover:text-[#0055CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>초기화</span>
@@ -284,7 +333,7 @@ export default function NewsListView({
                     ? '전체 사업 소식'
                     : `${selectedCategory} (${CATEGORY_META[selectedCategory].subtitle})`}
                 </h2>
-                <span className="text-xs font-medium text-apple-ink-muted-48">
+                <span className="text-xs font-medium text-apple-ink-muted-60">
                   검색 결과 {filteredItems.length}건
                 </span>
               </div>
@@ -300,7 +349,7 @@ export default function NewsListView({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="mt-5 inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#0A2540] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0055CC]"
+                    className="mt-5 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full bg-[#0A2540] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#0055CC]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>필터 및 검색 초기화</span>
@@ -314,7 +363,7 @@ export default function NewsListView({
                     return (
                       <article
                         key={item.id}
-                        className="group flex min-w-0 flex-col justify-between rounded-apple-lg border border-apple-divider-soft bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0055CC] hover:shadow-[0_12px_28px_rgba(10,37,64,0.08)]"
+                        className="group flex min-w-0 flex-col justify-between rounded-apple-lg border border-apple-divider-soft bg-white p-5 transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#0055CC] hover:shadow-[0_12px_28px_rgba(10,37,64,0.08)]"
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -332,7 +381,7 @@ export default function NewsListView({
                             </div>
                             <time
                               dateTime={item.date}
-                              className="text-xs font-medium text-apple-ink-muted-48"
+                              className="text-xs font-medium text-apple-ink-muted-60"
                             >
                               {formatNewsDate(item.date)}
                             </time>
@@ -384,13 +433,13 @@ export default function NewsListView({
                         </div>
 
                         <div className="mt-5 flex items-center justify-between gap-2 border-t border-apple-divider-soft pt-3.5 text-xs">
-                          <span className="inline-flex items-center gap-1.5 truncate font-medium text-apple-ink-muted-48">
+                          <span className="inline-flex items-center gap-1.5 truncate font-medium text-apple-ink-muted-60">
                             <Building2 className="h-3.5 w-3.5 shrink-0 text-[#0055CC]" aria-hidden="true" />
                             <span className="truncate">{item.sourceLabel}</span>
                           </span>
                           <Link
                             href={detailHref}
-                            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#0055CC] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
+                            className="inline-flex min-h-[44px] shrink-0 items-center gap-1 font-semibold text-[#0055CC] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
                           >
                             <span>자세히 보기</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -433,13 +482,13 @@ export default function NewsListView({
                               <p className="truncate font-bold text-apple-ink group-hover:text-[#0055CC]">
                                 {svc.title}
                               </p>
-                              <p className="mt-0.5 truncate text-[11px] text-apple-ink-muted-48">
+                              <p className="mt-0.5 truncate text-[11px] text-apple-ink-muted-60">
                                 {svc.desc}
                               </p>
                             </div>
                           </div>
                           <ArrowRight
-                            className="h-4 w-4 shrink-0 text-[#0055CC] transition-transform group-hover:translate-x-0.5"
+                            className="h-4 w-4 shrink-0 text-[#0055CC] transition-transform motion-safe:group-hover:translate-x-0.5"
                             aria-hidden="true"
                           />
                         </Link>
@@ -451,7 +500,7 @@ export default function NewsListView({
 
               {/* Consultation CTA Card */}
               <div className="rounded-apple-lg bg-gradient-to-br from-[#0A2540] to-[#1A365D] p-6 text-white shadow-sm">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#63B3ED]">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#BFDBFE]">
                   <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>무료 현장 진단 · 채팅 상담 안내</span>
                 </div>
@@ -472,7 +521,7 @@ export default function NewsListView({
                   </Link>
                   <a
                     href="tel:02-2668-0311"
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
                   >
                     대표전화 02-2668-0311
                   </a>
@@ -506,7 +555,7 @@ export default function NewsListView({
                   건물종합관리 · 시설유지 · 중대재해 안전 · 장애인표준사업장 관련 최신 외부 뉴스입니다.
                 </p>
               </div>
-              <span className="text-xs font-medium text-apple-ink-muted-48">
+              <span className="text-xs font-medium text-apple-ink-muted-60">
                 클릭 시 원문 기사로 이동합니다
               </span>
             </div>
@@ -529,7 +578,7 @@ export default function NewsListView({
                       >
                         {news.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs text-apple-ink-muted-48">
+                      <span className="inline-flex items-center gap-1 text-xs text-apple-ink-muted-60">
                         <Calendar className="h-3 w-3" aria-hidden="true" />
                         {formatNewsDate(news.date)}
                       </span>
@@ -546,6 +595,7 @@ export default function NewsListView({
                     <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#0055CC]">
                       원문 보기
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      <span className="sr-only"> (새 창 열림)</span>
                     </span>
                   </div>
                 </a>
@@ -554,6 +604,6 @@ export default function NewsListView({
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }

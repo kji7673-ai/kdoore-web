@@ -47,9 +47,9 @@ const contactItems = [
 
 export default function ContactPage() {
   return (
-    <main className="bg-white text-apple-ink min-h-screen pt-16 overflow-x-clip">
+    <div className="bg-white text-apple-ink min-h-screen overflow-x-clip">
       {/* ─── HERO (Deep Navy) ──────────────────────────────────── */}
-      <section className="bg-[#0A2540] text-white py-24 md:py-28 px-6 text-center">
+      <section className="bg-[#0A2540] text-white pt-28 pb-16 md:pt-32 md:pb-20 px-6 text-center">
         <div className="container mx-auto max-w-4xl">
           <span className="section-badge-dark">CONTACT US</span>
           <h1 className="text-apple-display-lg md:text-apple-hero-display font-bold mb-5">
@@ -116,19 +116,21 @@ export default function ContactPage() {
                 href="https://map.kakao.com/link/search/서울특별시 강서구 강서로 468"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary rounded-full"
+                className="btn-pill-primary"
               >
                 카카오맵에서 보기
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                <span className="sr-only"> (새 창 열림)</span>
               </a>
               <a
                 href="https://map.naver.com/p/search/서울특별시 강서구 강서로 468"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary rounded-full"
+                className="btn-pill-secondary"
               >
                 네이버 지도 보기
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                <span className="sr-only"> (새 창 열림)</span>
               </a>
             </div>
           </div>
@@ -145,13 +147,13 @@ export default function ContactPage() {
                   <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 ${item.iconBg}`}>
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <p className="text-xs font-bold text-apple-ink-muted-48 tracking-wider uppercase mb-2">
+                  <p className="text-xs font-bold text-apple-ink-muted-60 tracking-wider uppercase mb-2">
                     {item.label}
                   </p>
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="link-blue text-lg font-bold break-all"
+                      className="link-blue inline-flex min-h-[44px] items-center text-lg font-bold break-all"
                     >
                       {item.value}
                     </a>
@@ -204,14 +206,14 @@ export default function ContactPage() {
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <Link
               href="/inquiry"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-apple-primary hover:bg-apple-primary-focus px-8 py-3 text-base font-semibold text-white transition-colors"
+              className="btn-pill-primary focus-visible:outline-[#63B3ED]"
             >
               온라인 상담·견적 요청
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <a
               href="tel:02-2668-0311"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white/12 hover:bg-white/22 border border-white/25 px-8 py-3 text-base font-semibold text-white transition-colors"
+              className="btn-pill-outline-dark focus-visible:outline-[#63B3ED]"
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               02-2668-0311 전화하기
@@ -219,6 +221,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -29,6 +29,15 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
+        <link
+          rel="preconnect"
+          href="https://cdn.jsdelivr.net"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <Script
@@ -47,10 +56,15 @@ export default function RootLayout({
         )}
       </head>
       <body className="min-h-screen flex flex-col m-0 p-0">
+        <a href="#main-content" className="skip-link">
+          본문 바로가기
+        </a>
         <SmoothScroll>
           <LivePreviewComponent />
           <TopNavBar />
-          <main style={{ flex: 1 }}>{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <Footer />
         </SmoothScroll>
       </body>

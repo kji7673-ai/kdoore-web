@@ -12,11 +12,11 @@ export default function SafetyFeedbackLoop() {
       <div className="relative w-full max-w-4xl mx-auto flex flex-col items-center">
         {/* Visual 360 Loop Track (Large Desktop lg+ only so tablet 2x2 never overlaps) */}
         <div className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border-[24px] border-[#0f6a37]/5 z-0 pointer-events-none" />
-        <div className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border-[2px] border-[#0f6a37]/20 border-dashed z-0 pointer-events-none animate-[spin_40s_linear_infinite]" />
+        <div className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border-[2px] border-[#0f6a37]/20 border-dashed z-0 pointer-events-none motion-safe:animate-[spin_40s_linear_infinite]" />
 
         {/* Center Primary Action */}
-        <div className="relative z-20 bg-[#f48c26] text-white p-8 rounded-full aspect-square w-56 sm:w-64 flex flex-col items-center justify-center text-center shadow-[0_8px_30px_rgba(244,140,38,0.3)] mb-10 lg:mb-0 lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 border-8 border-white">
-          <AlertTriangle className="w-8 h-8 mb-3" aria-hidden="true" />
+        <div className="relative z-20 bg-[#0A2540] border-4 border-[#F48C26] ring-4 ring-white text-white p-8 rounded-full aspect-square w-56 sm:w-64 flex flex-col items-center justify-center text-center shadow-[0_8px_30px_rgba(10,37,64,0.28)] mb-10 lg:mb-0 lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">
+          <AlertTriangle className="w-8 h-8 mb-3 text-[#F48C26]" aria-hidden="true" />
           <h4 className="text-xl font-bold leading-tight">
             작업중지권<br />적극 활용 보장
           </h4>
@@ -29,7 +29,7 @@ export default function SafetyFeedbackLoop() {
             <div className="w-10 h-10 bg-[#0f6a37]/10 rounded-full flex items-center justify-center mb-4 text-[#0f6a37]">
               <Clock className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h5 className="text-lg font-bold text-[#0f6a37] mb-2">Daily / Weekly</h5>
+            <h4 className="text-lg font-bold text-[#0f6a37] mb-2">Daily / Weekly</h4>
             <p className="text-sm text-apple-ink-muted-80">
               일일 TBM 및 본사 부장급<br />야간조 합동근무 정례화
             </p>
@@ -40,7 +40,7 @@ export default function SafetyFeedbackLoop() {
             <div className="w-10 h-10 bg-[#0f6a37]/10 rounded-full flex items-center justify-center mb-4 text-[#0f6a37]">
               <CalendarDays className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h5 className="text-lg font-bold text-[#0f6a37] mb-2">Monthly</h5>
+            <h4 className="text-lg font-bold text-[#0f6a37] mb-2">Monthly</h4>
             <p className="text-sm text-apple-ink-muted-80">
               안전교육<br />(소장주관)
             </p>
@@ -51,7 +51,7 @@ export default function SafetyFeedbackLoop() {
             <div className="w-10 h-10 bg-[#0f6a37]/10 rounded-full flex items-center justify-center mb-4 text-[#0f6a37]">
               <RefreshCcw className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h5 className="text-lg font-bold text-[#0f6a37] mb-2">Quarterly / Bi-annual</h5>
+            <h4 className="text-lg font-bold text-[#0f6a37] mb-2">Quarterly / Bi-annual</h4>
             <p className="text-sm text-apple-ink-muted-80">
               간담회(본사 부장)<br />세미나(본부장)
             </p>
@@ -62,7 +62,7 @@ export default function SafetyFeedbackLoop() {
             <div className="w-10 h-10 bg-[#0f6a37]/10 rounded-full flex items-center justify-center mb-4 text-[#0f6a37]">
               <Calendar className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h5 className="text-lg font-bold text-[#0f6a37] mb-2">Annual</h5>
+            <h4 className="text-lg font-bold text-[#0f6a37] mb-2">Annual</h4>
             <p className="text-sm text-apple-ink-muted-80">
               사고예방 결의대회<br />(책임대표 주관)
             </p>

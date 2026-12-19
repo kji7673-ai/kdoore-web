@@ -355,7 +355,7 @@ export default function InquiryForm({
   };
 
   const baseInputClass =
-    'mt-1.5 w-full min-w-0 min-h-[48px] rounded-xl border bg-white px-4 py-3 text-base text-[#1A202C] placeholder:text-[#718096] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]';
+    'mt-1.5 w-full min-w-0 min-h-[48px] rounded-xl border bg-white px-4 py-3 text-base text-[#1A202C] placeholder:text-apple-ink-muted-60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]';
 
   if (submittedReceipt) {
     return (
@@ -520,7 +520,7 @@ export default function InquiryForm({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setCategory(cat)}
-                  className={`min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] sm:text-[13px] ${
+                  className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] sm:text-[13px] ${
                     selected
                       ? 'border-[#0055CC] bg-[#0055CC] text-white shadow-2xs'
                       : 'border-[#CBD5E0] bg-white text-[#1A365D] hover:border-[#0055CC] hover:text-[#0055CC]'
@@ -770,7 +770,7 @@ export default function InquiryForm({
                 : `${uid}-message-hint`
             }
             placeholder="문의하실 내용을 상세히 적어 주세요."
-            className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-4 py-3 text-base text-[#1A202C] placeholder:text-[#718096] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] ${
+            className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-4 py-3 text-base text-[#1A202C] placeholder:text-apple-ink-muted-60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC] ${
               errors.message
                 ? 'border-red-500 bg-red-50/40 focus:border-red-600'
                 : 'border-[#CBD5E0] focus:border-[#0055CC]'
@@ -813,16 +813,18 @@ export default function InquiryForm({
               }}
               aria-invalid={errors.privacy ? 'true' : 'false'}
               aria-describedby={errors.privacy ? `${uid}-privacy-error` : undefined}
-              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-[#CBD5E0] accent-[#0055CC]"
+              className="mt-2 h-5 w-5 shrink-0 cursor-pointer rounded border-[#CBD5E0] accent-[#0055CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0055CC]"
             />
             <label
               htmlFor={`${uid}-privacy`}
-              className="cursor-pointer text-xs leading-relaxed text-[#1A202C] sm:text-sm"
+              className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center py-1 text-xs leading-relaxed text-[#1A202C] sm:text-sm"
             >
-              개인정보 수집 및 이용에 동의합니다.{' '}
-              <span className="text-[#4A5568]">
-                (수집항목: 이름/회사명, 연락처, 이메일 / 목적: 상담 접수 및 결과 회신 /
-                보유기간: 문의 처리 완료 후 관련 법령에 따라 파기)
+              <span>
+                개인정보 수집 및 이용에 동의합니다.{' '}
+                <span className="text-[#4A5568]">
+                  (수집항목: 이름/회사명, 연락처, 이메일 / 목적: 상담 접수 및 결과 회신 /
+                  보유기간: 문의 처리 완료 후 관련 법령에 따라 파기)
+                </span>
               </span>
             </label>
           </div>

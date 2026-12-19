@@ -37,40 +37,40 @@ export default function NewsDetailView({
     .slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-apple-canvas-parchment pt-24 pb-20">
+    <div className="min-h-screen bg-apple-canvas-parchment pt-24 pb-20">
       <div className="mx-auto max-w-[1040px] px-4 sm:px-6 md:px-8">
         {/* Breadcrumb & Top Navigation Bar */}
         <nav
           aria-label="현재 위치"
-          className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-apple-md border border-apple-divider-soft bg-white px-4 py-3 text-xs sm:px-5"
+          className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-apple-md border border-apple-divider-soft bg-white px-4 py-2 text-xs sm:px-5"
         >
           <ol className="flex flex-wrap items-center gap-1.5 text-apple-ink-muted-80">
             <li>
               <Link
                 href="/"
-                className="font-medium transition-colors hover:text-[#0055CC]"
+                className="inline-flex min-h-[44px] items-center font-medium transition-colors hover:text-[#0055CC]"
               >
                 홈
               </Link>
             </li>
             <li aria-hidden="true">
-              <ChevronRight className="h-3.5 w-3.5 text-apple-ink-muted-48" />
+              <ChevronRight className="h-3.5 w-3.5 text-apple-ink-muted-60" />
             </li>
             <li>
               <Link
                 href="/news"
-                className="font-medium transition-colors hover:text-[#0055CC]"
+                className="inline-flex min-h-[44px] items-center font-medium transition-colors hover:text-[#0055CC]"
               >
                 사업 소식
               </Link>
             </li>
             <li aria-hidden="true">
-              <ChevronRight className="h-3.5 w-3.5 text-apple-ink-muted-48" />
+              <ChevronRight className="h-3.5 w-3.5 text-apple-ink-muted-60" />
             </li>
             <li>
               <Link
                 href={`/news?category=${encodeURIComponent(item.category)}`}
-                className="font-semibold text-[#0055CC] hover:underline"
+                className="inline-flex min-h-[44px] items-center font-semibold text-[#0055CC] hover:underline"
               >
                 {item.category}
               </Link>
@@ -79,7 +79,7 @@ export default function NewsDetailView({
 
           <Link
             href="/news"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#0A2540] transition-colors hover:text-[#0055CC]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#0A2540] transition-colors hover:text-[#0055CC]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>목록으로</span>
@@ -116,7 +116,7 @@ export default function NewsDetailView({
                   <Link
                     key={kw}
                     href={`/news?q=${encodeURIComponent(kw)}`}
-                    className="rounded-full border border-apple-divider-soft bg-apple-surface-pearl px-3 py-1 text-xs font-medium text-apple-ink-muted-80 transition-colors hover:border-[#0055CC] hover:text-[#0055CC]"
+                    className="inline-flex min-h-[44px] items-center rounded-full border border-apple-divider-soft bg-apple-surface-pearl px-3.5 py-2 text-xs font-medium text-apple-ink-muted-80 transition-colors hover:border-[#0055CC] hover:text-[#0055CC]"
                   >
                     #{kw}
                   </Link>
@@ -217,7 +217,7 @@ export default function NewsDetailView({
               </h2>
               <Link
                 href="/news"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#0055CC] hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-[#0055CC] hover:underline"
               >
                 <span>전체 보기</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -229,7 +229,7 @@ export default function NewsDetailView({
                 <Link
                   key={rel.id}
                   href={`/news/${encodeURIComponent(rel.slug || rel.id)}`}
-                  className="group flex flex-col justify-between rounded-apple-lg border border-apple-divider-soft bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#0055CC] hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-apple-lg border border-apple-divider-soft bg-white p-5 transition-all motion-safe:hover:-translate-y-0.5 hover:border-[#0055CC] hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs">
@@ -240,7 +240,7 @@ export default function NewsDetailView({
                       </span>
                       <time
                         dateTime={rel.date}
-                        className="text-apple-ink-muted-48"
+                        className="text-apple-ink-muted-60"
                       >
                         {formatNewsDate(rel.date)}
                       </time>
@@ -253,7 +253,7 @@ export default function NewsDetailView({
                     </p>
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-apple-divider-soft pt-3 text-xs font-semibold text-[#0055CC]">
-                    <span className="truncate text-apple-ink-muted-48 font-normal">
+                    <span className="truncate text-apple-ink-muted-60 font-normal">
                       {rel.sourceLabel}
                     </span>
                     <span className="inline-flex shrink-0 items-center gap-1">
@@ -267,6 +267,6 @@ export default function NewsDetailView({
           </section>
         )}
       </div>
-    </main>
+    </div>
   );
 }

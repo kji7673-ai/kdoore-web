@@ -1,4 +1,4 @@
-import Image from "next/image";
+import PartnerMarquee from "@/components/PartnerMarquee";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -333,7 +333,7 @@ export default async function Home() {
   const ctaPhone = normalizePhone(cmsData?.ctaPhone);
 
   return (
-    <main className="min-h-screen bg-apple-canvas-parchment font-apple-text text-apple-ink overflow-x-clip selection:bg-apple-primary selection:text-white">
+    <div className="min-h-screen bg-apple-canvas-parchment font-apple-text text-apple-ink overflow-x-clip selection:bg-apple-primary selection:text-white">
       <ScrollToTop />
 
       {/* ─── 1. HERO SECTION (Deep Navy + Parallax) ─── */}
@@ -345,7 +345,7 @@ export default async function Home() {
           <FadeUp delay={0.1}>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-7 shadow-lg shadow-black/20">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-apple-primary-on-dark opacity-75"></span>
+                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-apple-primary-on-dark opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-apple-primary-on-dark"></span>
               </span>
               {heroBadge}
@@ -467,7 +467,7 @@ export default async function Home() {
             {coreValues.map((cv, idx) => {
               const IconComp = IconMap[cv.icon] || Shield;
               const bgColors = ["bg-emerald-100", "bg-amber-100", "bg-purple-100"];
-              const textColors = ["text-emerald-600", "text-amber-600", "text-purple-600"];
+              const textColors = ["text-emerald-700", "text-amber-800", "text-purple-600"];
               const hoverBgs = ["group-hover:bg-emerald-500", "group-hover:bg-amber-500", "group-hover:bg-purple-600"];
               const shadowColors = [
                 "group-hover:shadow-emerald-500/30",
@@ -482,7 +482,7 @@ export default async function Home() {
                   <div className="absolute inset-0 bg-gradient-to-br from-apple-canvas-parchment to-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="relative z-10 flex flex-col items-center text-center">
                     <div
-                      className={`w-20 h-20 ${bgColors[idx % 3]} rounded-[20px] flex items-center justify-center mb-6 ${hoverBgs[idx % 3]} group-hover:-translate-y-2 group-hover:shadow-lg ${shadowColors[idx % 3]} transition-all duration-500`}
+                      className={`w-20 h-20 ${bgColors[idx % 3]} rounded-[20px] flex items-center justify-center mb-6 ${hoverBgs[idx % 3]} motion-safe:group-hover:-translate-y-2 group-hover:shadow-lg ${shadowColors[idx % 3]} transition-all duration-500`}
                     >
                       <IconComp
                         className={`w-10 h-10 ${textColors[idx % 3]} group-hover:text-white transition-colors duration-500`}
@@ -510,27 +510,11 @@ export default async function Home() {
             </p>
           </FadeUp>
 
-          <div className="relative w-full max-w-[100vw] overflow-hidden mb-14">
-            <div className="flex w-max animate-marquee gap-8 items-center">
-              {[...partners, ...partners, ...partners].map((partner, idx) => (
-                <div
-                  key={`top-${idx}`}
-                  className="flex flex-col items-center justify-center py-8 bg-white rounded-apple-lg border border-apple-hairline shadow-sm w-56 md:w-72 flex-shrink-0"
-                >
-                  <div className="relative w-40 h-20 md:w-56 md:h-28 mb-2">
-                    <Image src={partner.logoUrl} alt={partner.name} fill className="object-contain" unoptimized />
-                  </div>
-                  <span className="text-[14px] md:text-[16px] text-apple-ink-muted-80 font-bold tracking-wide">
-                    {partner.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <PartnerMarquee partners={partners} />
 
           <Link
             href="/about#history"
-            className="text-apple-primary hover:text-apple-primary-focus font-semibold inline-flex items-center justify-center gap-1.5"
+            className="text-apple-primary hover:text-apple-primary-focus font-semibold inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3"
           >
             운영 사례 및 연혁 보기 <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
@@ -552,12 +536,12 @@ export default async function Home() {
             {services.map((svc, idx) => {
               const IconComp = IconMap[svc.icon] || Shield;
               const bgColors = ["bg-blue-100", "bg-orange-100", "bg-emerald-100"];
-              const textColors = ["text-apple-primary", "text-orange-600", "text-emerald-600"];
+              const textColors = ["text-apple-primary", "text-orange-700", "text-emerald-700"];
               const hoverBgs = ["group-hover:bg-apple-primary", "group-hover:bg-orange-500", "group-hover:bg-emerald-500"];
               const linkColors = [
                 "text-apple-primary hover:text-apple-primary-focus",
-                "text-orange-600 hover:text-orange-700",
-                "text-emerald-600 hover:text-emerald-700",
+                "text-orange-700 hover:text-orange-800",
+                "text-emerald-700 hover:text-emerald-800",
               ];
               return (
                 <div
@@ -576,7 +560,7 @@ export default async function Home() {
                     <h3 className="text-apple-display-md font-bold mb-4 text-apple-ink">{svc.title}</h3>
                     <p className="text-apple-body text-apple-ink-muted-80 mb-8 whitespace-pre-line">{svc.description}</p>
                   </div>
-                  <Link href={svc.link} className={`${linkColors[idx % 3]} text-apple-body-strong flex items-center mt-auto`}>
+                  <Link href={svc.link} className={`${linkColors[idx % 3]} text-apple-body-strong inline-flex min-h-[44px] items-center self-start mt-auto`}>
                     서비스 자세히 보기 <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -676,7 +660,7 @@ export default async function Home() {
 
             {processSteps.map((item, idx) => (
               <div key={idx} className="relative z-10 flex flex-col items-center text-center w-full md:w-48">
-                <div className="w-16 h-16 rounded-full bg-apple-primary text-white flex items-center justify-center text-apple-title-lg font-bold shadow-[0_4px_16px_rgba(10,37,64,0.2)] mb-5 ring-4 ring-apple-canvas-parchment">
+                <div className="w-16 h-16 rounded-full bg-apple-primary text-white flex items-center justify-center text-lg font-bold shadow-[0_4px_16px_rgba(10,37,64,0.2)] mb-5 ring-4 ring-apple-canvas-parchment">
                   {item.stepNumber}
                 </div>
                 <h3 className="text-apple-body-strong text-apple-ink mb-2">{item.title}</h3>
@@ -827,13 +811,13 @@ export default async function Home() {
           <div className="text-center mt-12">
             <Link
               href="/about"
-              className="text-apple-primary hover:text-apple-primary-focus font-semibold inline-flex items-center justify-center gap-1.5"
+              className="text-apple-primary hover:text-apple-primary-focus font-semibold inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3"
             >
               상세 연혁 및 회사 소개 보기 <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
