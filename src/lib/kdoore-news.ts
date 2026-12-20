@@ -385,18 +385,24 @@ export async function getDailyIndustryNews(): Promise<IndustryNewsItem[]> {
     const xml = await res.text();
     const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/gi) ?? [];
     const items: IndustryNewsItem[] = [];
+    const seenTitles = new Set<string>();
 
-    for (let i = 0; i < Math.min(itemMatches.length, 6); i += 1) {
-      const raw = itemMatches[i];
+    for (const raw of itemMatches) {
+      if (items.length >= 12) break;
       const rawTitle = extractTag(raw, 'title');
       const link = extractTag(raw, 'link');
       const pubDate = extractTag(raw, 'pubDate');
       const source = extractTag(raw, 'source') || '업계 주요 소식';
       const cleanTitle = rawTitle.replace(/\s*-\s*[^-]+$/, '').trim() || rawTitle;
       if (!cleanTitle || !link) continue;
+      if (/장애인\s*표준사업장|고용부담금/.test(cleanTitle)) continue;
+
+      const normalizedTitle = cleanTitle.toLowerCase().replace(/\s+/g, ' ');
+      if (seenTitles.has(normalizedTitle)) continue;
+      seenTitles.add(normalizedTitle);
 
       items.push({
-        id: `rss-${i + 1}`,
+        id: `rss-${items.length + 1}`,
         category: inferRssCategory(cleanTitle),
         title: cleanTitle,
         date: toIsoDate(pubDate),
@@ -404,7 +410,7 @@ export async function getDailyIndustryNews(): Promise<IndustryNewsItem[]> {
         externalUrl: link,
       });
     }
-    return items;
+    return items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   } catch {
     return [];
   }

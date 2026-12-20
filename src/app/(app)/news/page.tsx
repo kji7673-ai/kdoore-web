@@ -29,9 +29,10 @@ function parseCategoryParam(
 export default async function NewsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; q?: string }>;
+  searchParams: Promise<{ tab?: string; category?: string; q?: string }>;
 }) {
   const resolvedParams = await searchParams;
+  const initialTab = resolvedParams.tab === 'industry' ? 'industry' : 'official';
   const initialCategory = parseCategoryParam(resolvedParams.category);
   const initialQuery =
     typeof resolvedParams.q === 'string' ? resolvedParams.q : '';
@@ -45,6 +46,7 @@ export default async function NewsPage({
     <NewsListView
       items={items}
       industryNews={industryNews}
+      initialTab={initialTab}
       initialCategory={initialCategory}
       initialQuery={initialQuery}
     />

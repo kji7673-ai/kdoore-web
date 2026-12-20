@@ -28,7 +28,7 @@ import VideoPlayer from "@/components/VideoPlayer";
 import HeroParallaxBackground from "@/components/HeroParallaxBackground";
 import Magnetic from "@/components/Magnetic";
 import TiltWrapper from "@/components/TiltWrapper";
-import { getKdooreNewsList } from "@/lib/kdoore-news";
+import { getDailyIndustryNews, getKdooreNewsList } from "@/lib/kdoore-news";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
@@ -169,7 +169,10 @@ export default async function Home() {
     }
   }
 
-  const newsItems = await getKdooreNewsList();
+  const [newsItems, industryNewsItems] = await Promise.all([
+    getKdooreNewsList(),
+    getDailyIndustryNews(),
+  ]);
 
   // --- Normalized Fallbacks for CMS Data ---
   const rawHeroBadge = cmsData?.heroBadge?.trim() || "전국 720+명 전문 인력 · 12년 업력";
@@ -580,7 +583,7 @@ export default async function Home() {
       </section>
 
       {/* ─── 3.5 BUSINESS NEWS SECTION (R2, Parchment) ─── */}
-      <HomeBusinessNewsSection items={newsItems} />
+      <HomeBusinessNewsSection items={newsItems} industryNews={industryNewsItems} />
 
       {/* ─── 3.6 CORPORATE PR VIDEO & CONSULTATION GUIDE (White) ─── */}
       <section className="relative w-full py-20 bg-white border-b border-apple-hairline">

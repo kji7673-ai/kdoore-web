@@ -15,6 +15,7 @@ const footerLinks: FooterLink[] = [
   { href: "/services", label: "사업분야 안내" },
   { href: "/gov-support", label: "정부지원·우선구매" },
   { href: "/news", label: "사업소식" },
+  { href: "/news?tab=industry", label: "오늘의 업계 동향" },
   { href: "/inquiry", label: "상담 문의" },
   { href: "/contact", label: "오시는 길" },
 ];
